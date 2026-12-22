@@ -3,73 +3,159 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Ned Nguyen's github page</title>
-  <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+  <title>Ned Nguyen — Experiments &amp; Tools</title>
+  <meta
+    name="description"
+    content="Ned Nguyen's collection of interactive web experiments, simulations, and browser utilities."
+  >
+  <meta name="theme-color" content="#f6f4ef">
+  <link rel="canonical" href="https://nedn.github.io/">
+  <meta property="og:title" content="Ned Nguyen">
+  <meta
+    property="og:description"
+    content="Interactive web experiments, simulations, and browser utilities by Ned Nguyen."
+  >
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://nedn.github.io/">
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231c1917'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Georgia,serif' font-size='19' fill='%23f6f4ef'%3EN%3C/text%3E%3C/svg%3E"
+  >
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap"
+  >
+  <link rel="stylesheet" href="index.css">
 </head>
 <body>
-  <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
-    <a class="navbar-brand" href="#">Ned Nguyen's github io page</a>
-  </nav>
-
-  <div class="jumbotron">
-    <h1 class="display-4">Welcome!</h1>
-    <p class="lead">This is a collection of my experiments and write-ups.</p>
-  </div>
-
-  <div class="container">
-    <div class="row">
-
-      <div class="col-md-6">
-        <div class="card">
-          <div class="card-body">
-            <h5 class="card-title">Bootstrap Example</h5>
-            <p class="card-text">A demonstration of Bootstrap components.</p>
-            <a href="bootstrap_example.html" class="btn btn-primary">Go to page</a>
-          </div>
-        </div>
+  <div class="page">
+    <nav class="topbar" aria-label="Site navigation">
+      <a id="home-link" class="site-mark" href="./">nedn.github.io</a>
+      <div class="topbar-nav">
+        <a
+          id="github-profile-link"
+          class="topbar-link"
+          href="https://github.com/nedn"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          GitHub
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5 11L11 5M6 5h5v5" />
+          </svg>
+        </a>
       </div>
+    </nav>
 
-      <div class="col-md-6">
-        <div class="card">
-          <div class="card-body">
-            <h5 class="card-title">2 Videos Player</h5>
-            <p class="card-text">A side-by-side video player.</p>
-            <a href="2videos_player.html" class="btn btn-primary">Go to page</a>
-          </div>
+    <header class="intro">
+      <h1>Ned Nguyen</h1>
+      <p class="intro-lead">
+        Interactive experiments, simulations, and small browser utilities.
+      </p>
+    </header>
+
+    <main>
+      <section aria-labelledby="experiments-heading">
+        <div class="section-header">
+          <h2 id="experiments-heading" class="section-title">Featured Experiments</h2>
         </div>
-      </div>
 
-      <div class="col-md-6 mt-4">
-        <div class="card">
-          <div class="card-body">
-            <h5 class="card-title">Atlantis (WebGPU)</h5>
-            <p class="card-text">Real-time procedural WebGPU Atlantis scene at golden hour with free-fly camera, physically based sky &amp; IBL, cascaded shadows, mirror canal reflections, and optical crystal refraction.</p>
-            <a href="atlantis/" class="btn btn-primary">Explore Atlantis</a>
-          </div>
+        <div class="card-grid">
+          <a id="project-atlantis" class="project-card" href="atlantis/">
+            <div class="card-meta">
+              <span class="card-tag">WebGPU &middot; 3D Graphics</span>
+            </div>
+            <h3 class="card-title">Atlantis (WebGPU)</h3>
+            <p class="card-description">
+              Real-time procedural Atlantis scene at golden hour with a free-fly camera,
+              physically based sky and IBL, cascaded shadows, mirror canal reflections,
+              and optical crystal refraction.
+            </p>
+            <span class="card-action">
+              Explore Atlantis
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3.5 8h9M8.5 4l4 4-4 4" />
+              </svg>
+            </span>
+          </a>
+
+          <a id="project-focus-governor" class="project-card" href="focus-is-the-governor/">
+            <div class="card-meta">
+              <span class="card-tag">Interactive Simulator</span>
+            </div>
+            <h3 class="card-title">Focus Is the Governor</h3>
+            <p class="card-description">
+              Interactive milestone forecast simulator exploring how focus,
+              coordination overhead, coupling, and review bottlenecks shape velocity
+              for teams and agent fleets.
+            </p>
+            <span class="card-action">
+              Launch simulator
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3.5 8h9M8.5 4l4 4-4 4" />
+              </svg>
+            </span>
+          </a>
         </div>
+      </section>
+
+      <section aria-labelledby="utilities-heading">
+        <div class="section-header">
+          <h2 id="utilities-heading" class="section-title">Utilities &amp; Earlier Demos</h2>
+        </div>
+
+        <ul class="item-list">
+          <li>
+            <a id="project-2videos" class="item-row" href="2videos_player.html">
+              <div class="item-main">
+                <div class="item-heading">
+                  <h3 class="item-title">2 Videos Player</h3>
+                  <span class="item-tag">Utility</span>
+                </div>
+                <p class="item-description">
+                  Side-by-side local video player with synchronized playback, adjustable framing, and timers.
+                </p>
+              </div>
+              <span class="item-arrow" aria-hidden="true">
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M3.5 8h9M8.5 4l4 4-4 4" />
+                </svg>
+              </span>
+            </a>
+          </li>
+
+          <li>
+            <a id="project-bootstrap" class="item-row" href="bootstrap_example.html">
+              <div class="item-main">
+                <div class="item-heading">
+                  <h3 class="item-title">Bootstrap Example</h3>
+                  <span class="item-tag">Archive</span>
+                </div>
+                <p class="item-description">
+                  A minimal Bootstrap starter template.
+                </p>
+              </div>
+              <span class="item-arrow" aria-hidden="true">
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M3.5 8h9M8.5 4l4 4-4 4" />
+                </svg>
+              </span>
+            </a>
+          </li>
+        </ul>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span>Ned Nguyen</span>
+      <div class="footer-links">
+        <a id="footer-github-link" href="https://github.com/nedn/nedn.github.io" target="_blank" rel="noopener noreferrer">Source</a>
+        <a id="footer-license-link" href="LICENSE.txt">MIT License</a>
       </div>
-    </div>
+    </footer>
   </div>
-
-  <div class="container mt-5">
-    <h2>Write-ups</h2>
-    <div class="card card-body">
-      <p>Below write-ups are my opinions only.</p>
-      <ul>
-        <li>Article 1: Lorem ipsum dolor sit amet.</li>
-        <li>Article 2: Consectetur adipiscing elit.</li>
-        <li>Article 3: Sed do eiusmod tempor incididunt.</li>
-      </ul>
-    </div>
-  </div>
-
-  <h5>Focus Is the Governor</h5>
-    <p>An interactive simulator of project velocity for teams and agent fleets.</p>
-    <a href="/focus-is-the-governor/">Go to page</a>
-
-
-  <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.5.4/dist/umd/popper.min.js"></script>
-  <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
 </body>
 </html>
