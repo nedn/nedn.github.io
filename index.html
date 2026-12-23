@@ -6,17 +6,23 @@
   <title>Ned Nguyen — Experiments &amp; Tools</title>
   <meta
     name="description"
-    content="Ned Nguyen's collection of interactive web experiments, simulations, and browser utilities."
+    content="Ned Nguyen's collection of short films, interactive 3D worlds, simulations, and browser utilities."
   >
   <meta name="theme-color" content="#f6f4ef">
   <link rel="canonical" href="https://nedn.github.io/">
   <meta property="og:title" content="Ned Nguyen">
   <meta
     property="og:description"
-    content="Interactive web experiments, simulations, and browser utilities by Ned Nguyen."
+    content="Short films, interactive 3D worlds, simulations, and browser utilities by Ned Nguyen."
   >
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://nedn.github.io/">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Ned Nguyen">
+  <meta
+    name="twitter:description"
+    content="Short films, interactive 3D worlds, simulations, and browser utilities by Ned Nguyen."
+  >
   <link
     rel="icon"
     type="image/svg+xml"
@@ -53,7 +59,7 @@
     <header class="intro">
       <h1>Ned Nguyen</h1>
       <p class="intro-lead">
-        Interactive experiments, simulations, and small browser utilities.
+        Short films, interactive 3D worlds, simulations, and small browser utilities.
       </p>
     </header>
 
@@ -75,17 +81,43 @@
             aria-label="Musical Chairs, a short animated film about AI and work"
           >
             <source src="musical-chairs/musical-chairs.mp4" type="video/mp4">
-            <a href="musical-chairs/musical-chairs.mp4">Watch Musical Chairs</a>
+            <a href="musical-chairs/">Watch Musical Chairs</a>
           </video>
           <div class="film-body">
             <div class="card-meta">
               <span class="card-tag">Blender &middot; 3D Animation &middot; 1:44</span>
             </div>
-            <h3 class="card-title">Musical Chairs</h3>
+            <h3 class="card-title">
+              <a class="card-title-link" href="musical-chairs/">Musical Chairs</a>
+            </h3>
             <p class="card-description">
               A short film about the rise of AI and what it does to everyone&rsquo;s
               jobs, told as a game of musical chairs. Best with sound on.
             </p>
+            <div class="card-footer">
+              <a class="card-action" href="musical-chairs/">
+                Open film page
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M3.5 8h9M8.5 4l4 4-4 4" />
+                </svg>
+              </a>
+              <button
+                type="button"
+                class="share-btn"
+                data-share-url="https://nedn.github.io/musical-chairs/"
+                data-share-title="Musical Chairs — Ned Nguyen"
+                aria-label="Share link to Musical Chairs"
+              >
+                <svg class="icon-link" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M6.8 9.2a3.2 3.2 0 0 0 4.5 0l1.9-1.9a3.2 3.2 0 0 0-4.5-4.5L7.6 3.9" />
+                  <path d="M9.2 6.8a3.2 3.2 0 0 0-4.5 0L2.8 8.7a3.2 3.2 0 1 0 4.5 4.5l1.1-1.1" />
+                </svg>
+                <svg class="icon-check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M3.5 8.5l3 3 6-6.5" />
+                </svg>
+                <span class="share-btn-label">Copy link</span>
+              </button>
+            </div>
           </div>
         </article>
       </section>
@@ -96,41 +128,119 @@
         </div>
 
         <div class="card-grid">
-          <a id="project-atlantis" class="project-card" href="atlantis/">
+          <article id="project-danang-sandbox" class="project-card">
+            <div class="card-meta">
+              <span class="card-tag">Three.js &middot; Open-World Sandbox</span>
+            </div>
+            <h3 class="card-title">
+              <a class="card-stretched-link" href="https://nedn.github.io/danang-sandbox/">Đà Nẵng 3D</a>
+            </h3>
+            <p class="card-description">
+              Browser-based 3D open-world sandbox of Đà Nẵng, Vietnam built from real
+              OpenStreetMap and elevation data. Walk, ride a xe máy, drive, boat the
+              Han River, or fly a seaplane past iconic landmarks and minigames.
+            </p>
+            <div class="card-footer">
+              <span class="card-action" aria-hidden="true">
+                Play Đà Nẵng 3D
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M3.5 8h9M8.5 4l4 4-4 4" />
+                </svg>
+              </span>
+              <button
+                type="button"
+                class="share-btn"
+                data-share-url="https://nedn.github.io/danang-sandbox/"
+                data-share-title="Đà Nẵng 3D — Open World Sandbox"
+                aria-label="Share link to Đà Nẵng 3D"
+              >
+                <svg class="icon-link" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M6.8 9.2a3.2 3.2 0 0 0 4.5 0l1.9-1.9a3.2 3.2 0 0 0-4.5-4.5L7.6 3.9" />
+                  <path d="M9.2 6.8a3.2 3.2 0 0 0-4.5 0L2.8 8.7a3.2 3.2 0 1 0 4.5 4.5l1.1-1.1" />
+                </svg>
+                <svg class="icon-check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M3.5 8.5l3 3 6-6.5" />
+                </svg>
+                <span class="share-btn-label">Copy link</span>
+              </button>
+            </div>
+          </article>
+
+          <article id="project-atlantis" class="project-card">
             <div class="card-meta">
               <span class="card-tag">WebGPU &middot; 3D Graphics</span>
             </div>
-            <h3 class="card-title">Atlantis (WebGPU)</h3>
+            <h3 class="card-title">
+              <a class="card-stretched-link" href="atlantis/">Atlantis (WebGPU)</a>
+            </h3>
             <p class="card-description">
               Real-time procedural Atlantis scene at golden hour with a free-fly camera,
               physically based sky and IBL, cascaded shadows, mirror canal reflections,
               and optical crystal refraction.
             </p>
-            <span class="card-action">
-              Explore Atlantis
-              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M3.5 8h9M8.5 4l4 4-4 4" />
-              </svg>
-            </span>
-          </a>
+            <div class="card-footer">
+              <span class="card-action" aria-hidden="true">
+                Explore Atlantis
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M3.5 8h9M8.5 4l4 4-4 4" />
+                </svg>
+              </span>
+              <button
+                type="button"
+                class="share-btn"
+                data-share-url="https://nedn.github.io/atlantis/"
+                data-share-title="Atlantis — Real-Time WebGPU"
+                aria-label="Share link to Atlantis (WebGPU)"
+              >
+                <svg class="icon-link" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M6.8 9.2a3.2 3.2 0 0 0 4.5 0l1.9-1.9a3.2 3.2 0 0 0-4.5-4.5L7.6 3.9" />
+                  <path d="M9.2 6.8a3.2 3.2 0 0 0-4.5 0L2.8 8.7a3.2 3.2 0 1 0 4.5 4.5l1.1-1.1" />
+                </svg>
+                <svg class="icon-check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M3.5 8.5l3 3 6-6.5" />
+                </svg>
+                <span class="share-btn-label">Copy link</span>
+              </button>
+            </div>
+          </article>
 
-          <a id="project-focus-governor" class="project-card" href="focus-is-the-governor/">
+          <article id="project-focus-governor" class="project-card">
             <div class="card-meta">
               <span class="card-tag">Interactive Simulator</span>
             </div>
-            <h3 class="card-title">Focus Is the Governor</h3>
+            <h3 class="card-title">
+              <a class="card-stretched-link" href="focus-is-the-governor/">Focus Is the Governor</a>
+            </h3>
             <p class="card-description">
               Interactive milestone forecast simulator exploring how focus,
               coordination overhead, coupling, and review bottlenecks shape velocity
               for teams and agent fleets.
             </p>
-            <span class="card-action">
-              Launch simulator
-              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M3.5 8h9M8.5 4l4 4-4 4" />
-              </svg>
-            </span>
-          </a>
+            <div class="card-footer">
+              <span class="card-action" aria-hidden="true">
+                Launch simulator
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M3.5 8h9M8.5 4l4 4-4 4" />
+                </svg>
+              </span>
+              <button
+                type="button"
+                class="share-btn"
+                data-share-url="https://nedn.github.io/focus-is-the-governor/"
+                data-share-title="Focus Is the Governor"
+                aria-label="Share link to Focus Is the Governor"
+              >
+                <svg class="icon-link" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M6.8 9.2a3.2 3.2 0 0 0 4.5 0l1.9-1.9a3.2 3.2 0 0 0-4.5-4.5L7.6 3.9" />
+                  <path d="M9.2 6.8a3.2 3.2 0 0 0-4.5 0L2.8 8.7a3.2 3.2 0 1 0 4.5 4.5l1.1-1.1" />
+                </svg>
+                <svg class="icon-check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M3.5 8.5l3 3 6-6.5" />
+                </svg>
+                <span class="share-btn-label">Copy link</span>
+              </button>
+            </div>
+          </article>
         </div>
       </section>
 
@@ -140,42 +250,78 @@
         </div>
 
         <ul class="item-list">
-          <li>
-            <a id="project-2videos" class="item-row" href="2videos_player.html">
-              <div class="item-main">
-                <div class="item-heading">
-                  <h3 class="item-title">2 Videos Player</h3>
-                  <span class="item-tag">Utility</span>
-                </div>
-                <p class="item-description">
-                  Side-by-side local video player with synchronized playback, adjustable framing, and timers.
-                </p>
+          <li id="project-2videos" class="item-row">
+            <div class="item-main">
+              <div class="item-heading">
+                <h3 class="item-title">
+                  <a class="item-stretched-link" href="2videos_player.html">2 Videos Player</a>
+                </h3>
+                <span class="item-tag">Utility</span>
               </div>
+              <p class="item-description">
+                Side-by-side local video player with synchronized playback, adjustable framing, and timers.
+              </p>
+            </div>
+            <div class="item-actions">
+              <button
+                type="button"
+                class="share-btn"
+                data-share-url="https://nedn.github.io/2videos_player.html"
+                data-share-title="2 Videos Player — Ned Nguyen"
+                aria-label="Share link to 2 Videos Player"
+              >
+                <svg class="icon-link" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M6.8 9.2a3.2 3.2 0 0 0 4.5 0l1.9-1.9a3.2 3.2 0 0 0-4.5-4.5L7.6 3.9" />
+                  <path d="M9.2 6.8a3.2 3.2 0 0 0-4.5 0L2.8 8.7a3.2 3.2 0 1 0 4.5 4.5l1.1-1.1" />
+                </svg>
+                <svg class="icon-check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M3.5 8.5l3 3 6-6.5" />
+                </svg>
+                <span class="share-btn-label">Copy link</span>
+              </button>
               <span class="item-arrow" aria-hidden="true">
                 <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
                   <path d="M3.5 8h9M8.5 4l4 4-4 4" />
                 </svg>
               </span>
-            </a>
+            </div>
           </li>
 
-          <li>
-            <a id="project-bootstrap" class="item-row" href="bootstrap_example.html">
-              <div class="item-main">
-                <div class="item-heading">
-                  <h3 class="item-title">Bootstrap Example</h3>
-                  <span class="item-tag">Archive</span>
-                </div>
-                <p class="item-description">
-                  A minimal Bootstrap starter template.
-                </p>
+          <li id="project-bootstrap" class="item-row">
+            <div class="item-main">
+              <div class="item-heading">
+                <h3 class="item-title">
+                  <a class="item-stretched-link" href="bootstrap_example.html">Bootstrap Example</a>
+                </h3>
+                <span class="item-tag">Archive</span>
               </div>
+              <p class="item-description">
+                A minimal Bootstrap starter template.
+              </p>
+            </div>
+            <div class="item-actions">
+              <button
+                type="button"
+                class="share-btn"
+                data-share-url="https://nedn.github.io/bootstrap_example.html"
+                data-share-title="Bootstrap Example — Ned Nguyen"
+                aria-label="Share link to Bootstrap Example"
+              >
+                <svg class="icon-link" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M6.8 9.2a3.2 3.2 0 0 0 4.5 0l1.9-1.9a3.2 3.2 0 0 0-4.5-4.5L7.6 3.9" />
+                  <path d="M9.2 6.8a3.2 3.2 0 0 0-4.5 0L2.8 8.7a3.2 3.2 0 1 0 4.5 4.5l1.1-1.1" />
+                </svg>
+                <svg class="icon-check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M3.5 8.5l3 3 6-6.5" />
+                </svg>
+                <span class="share-btn-label">Copy link</span>
+              </button>
               <span class="item-arrow" aria-hidden="true">
                 <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
                   <path d="M3.5 8h9M8.5 4l4 4-4 4" />
                 </svg>
               </span>
-            </a>
+            </div>
           </li>
         </ul>
       </section>
@@ -189,5 +335,6 @@
       </div>
     </footer>
   </div>
+  <script src="share.js" defer></script>
 </body>
 </html>

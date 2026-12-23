@@ -56,6 +56,17 @@ function makeHtml(jsCode, title) {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${title}</title>
+<meta name="description" content="Real-time procedural Atlantis scene in WebGPU at golden hour with physically based sky, cascaded shadows, mirror canal reflections, and optical crystal refraction.">
+<link rel="canonical" href="https://nedn.github.io/atlantis/">
+<meta property="og:title" content="${title}">
+<meta property="og:description" content="Real-time procedural Atlantis scene in WebGPU at golden hour with physically based sky, cascaded shadows, mirror canal reflections, and optical crystal refraction.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://nedn.github.io/atlantis/">
+<meta property="og:image" content="https://nedn.github.io/atlantis/concept-art/P1_hero_aerial.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="${title}">
+<meta name="twitter:description" content="Real-time procedural Atlantis scene in WebGPU at golden hour with physically based sky, cascaded shadows, mirror canal reflections, and optical crystal refraction.">
+<meta name="twitter:image" content="https://nedn.github.io/atlantis/concept-art/P1_hero_aerial.png">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{width:100%;height:100%;overflow:hidden;background:#0a1c2e;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;color:#f4f1ea}
