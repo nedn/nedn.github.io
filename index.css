@@ -169,6 +169,27 @@ main {
   color: var(--ink-muted);
 }
 
+/* Short film */
+.film-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+}
+
+.film-video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  background: #07090f;
+}
+
+.film-body {
+  padding: 1.35rem 1.55rem 0.2rem;
+}
+
 /* Featured cards */
 .card-grid {
   display: grid;
