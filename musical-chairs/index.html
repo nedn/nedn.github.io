@@ -6,27 +6,25 @@
   <title>Musical Chairs — Ned Nguyen</title>
   <meta
     name="description"
-    content="A short animated film about the rise of AI and what it does to everyone's jobs, told as a game of musical chairs."
+    content="A real-time 3D short film about the rise of AI and what it does to everyone's jobs, told as a game of musical chairs. Rendered live in Three.js from Blender assets."
   >
   <meta name="theme-color" content="#f6f4ef">
   <link rel="canonical" href="https://nedn.github.io/musical-chairs/">
   <meta property="og:title" content="Musical Chairs — Ned Nguyen">
   <meta
     property="og:description"
-    content="A short animated film about the rise of AI and what it does to everyone's jobs, told as a game of musical chairs."
+    content="A real-time 3D short film about the rise of AI and what it does to everyone's jobs, told as a game of musical chairs. Rendered live in Three.js from Blender assets."
   >
-  <meta property="og:type" content="video.other">
+  <meta property="og:type" content="website">
   <meta property="og:url" content="https://nedn.github.io/musical-chairs/">
   <meta property="og:image" content="https://nedn.github.io/musical-chairs/poster.jpg">
   <meta property="og:image:width" content="1920">
   <meta property="og:image:height" content="1080">
-  <meta property="og:video" content="https://nedn.github.io/musical-chairs/musical-chairs.mp4">
-  <meta property="og:video:type" content="video/mp4">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Musical Chairs — Ned Nguyen">
   <meta
     name="twitter:description"
-    content="A short animated film about the rise of AI and what it does to everyone's jobs, told as a game of musical chairs."
+    content="A real-time 3D short film about the rise of AI and what it does to everyone's jobs, told as a game of musical chairs. Rendered live in Three.js from Blender assets."
   >
   <meta name="twitter:image" content="https://nedn.github.io/musical-chairs/poster.jpg">
   <link
@@ -38,9 +36,10 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
     rel="stylesheet"
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Poppins:wght@500;700&display=swap"
   >
   <link rel="stylesheet" href="../index.css">
+  <link rel="stylesheet" href="player.css">
 </head>
 <body>
   <div class="page">
@@ -71,7 +70,7 @@
       <article class="standalone-entry">
         <header class="standalone-header">
           <div class="card-meta">
-            <span class="card-tag">Blender &middot; 3D Animation &middot; 1:44</span>
+            <span class="card-tag">Three.js &middot; Blender &middot; Real-Time 3D &middot; 1:44</span>
             <button
               type="button"
               class="share-btn"
@@ -92,24 +91,28 @@
           <h1 class="standalone-title">Musical Chairs</h1>
           <p class="intro-lead">
             A short film about the rise of AI and what it does to everyone&rsquo;s
-            jobs, told as a game of musical chairs. Best with sound on.
+            jobs, told as a game of musical chairs. Rendered live in your browser
+            with Three.js from Blender 3D assets &mdash; toggle <strong>3D Orbit</strong>
+            anytime to look around the stage. Best with sound on.
           </p>
         </header>
 
         <div class="film-card standalone-media">
-          <video
-            class="film-video"
-            controls
-            playsinline
-            preload="metadata"
-            width="1920"
-            height="1080"
-            poster="poster.jpg"
-            aria-label="Musical Chairs, a short animated film about AI and work"
-          >
-            <source src="musical-chairs.mp4" type="video/mp4">
-            <a href="musical-chairs.mp4">Watch Musical Chairs</a>
-          </video>
+          <div
+            id="musical-chairs-player"
+            aria-label="Musical Chairs, real-time 3D animated film about AI and work"
+          ></div>
+          <div class="mc-chapters" aria-label="Jump to scene">
+            <button type="button" class="mc-chapter-btn" data-scene="1"><span class="mc-chapter-num">1</span> Title</button>
+            <button type="button" class="mc-chapter-btn" data-scene="2"><span class="mc-chapter-num">2</span> Evolution</button>
+            <button type="button" class="mc-chapter-btn" data-scene="3"><span class="mc-chapter-num">3</span> Awakening</button>
+            <button type="button" class="mc-chapter-btn" data-scene="4"><span class="mc-chapter-num">4</span> The Game</button>
+            <button type="button" class="mc-chapter-btn" data-scene="5"><span class="mc-chapter-num">5</span> New Player</button>
+            <button type="button" class="mc-chapter-btn" data-scene="6"><span class="mc-chapter-num">6</span> The Rounds</button>
+            <button type="button" class="mc-chapter-btn" data-scene="7"><span class="mc-chapter-num">7</span> Silence</button>
+            <button type="button" class="mc-chapter-btn" data-scene="8"><span class="mc-chapter-num">8</span> New Chairs</button>
+            <button type="button" class="mc-chapter-btn" data-scene="9"><span class="mc-chapter-num">9</span> Network</button>
+          </div>
         </div>
       </article>
     </main>
@@ -123,5 +126,16 @@
     </footer>
   </div>
   <script src="../share.js" defer></script>
+  <script type="module">
+    import { mountMusicalChairs } from './film-player.js';
+    const player = mountMusicalChairs(document.getElementById('musical-chairs-player'), {
+      basePath: './',
+    });
+    document.querySelectorAll('.mc-chapter-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        player.seekScene(Number(btn.dataset.scene), 24);
+      });
+    });
+  </script>
 </body>
 </html>

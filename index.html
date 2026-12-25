@@ -32,9 +32,10 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
     rel="stylesheet"
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Poppins:wght@500;700&display=swap"
   >
   <link rel="stylesheet" href="index.css">
+  <link rel="stylesheet" href="musical-chairs/player.css">
 </head>
 <body>
   <div class="page">
@@ -70,29 +71,21 @@
         </div>
 
         <article id="project-musical-chairs" class="film-card">
-          <video
-            class="film-video"
-            controls
-            playsinline
-            preload="none"
-            width="1920"
-            height="1080"
-            poster="musical-chairs/poster.jpg"
-            aria-label="Musical Chairs, a short animated film about AI and work"
-          >
-            <source src="musical-chairs/musical-chairs.mp4" type="video/mp4">
-            <a href="musical-chairs/">Watch Musical Chairs</a>
-          </video>
+          <div
+            id="musical-chairs-player"
+            aria-label="Musical Chairs, real-time 3D animated film about AI and work"
+          ></div>
           <div class="film-body">
             <div class="card-meta">
-              <span class="card-tag">Blender &middot; 3D Animation &middot; 1:44</span>
+              <span class="card-tag">Three.js &middot; Blender &middot; Real-Time 3D &middot; 1:44</span>
             </div>
             <h3 class="card-title">
               <a class="card-title-link" href="musical-chairs/">Musical Chairs</a>
             </h3>
             <p class="card-description">
-              A short film about the rise of AI and what it does to everyone&rsquo;s
-              jobs, told as a game of musical chairs. Best with sound on.
+              A real-time 3D short film about the rise of AI and what it does to
+              everyone&rsquo;s jobs, told as a game of musical chairs. Rendered live
+              in Three.js from Blender assets &mdash; best with sound on.
             </p>
             <div class="card-footer">
               <a class="card-action" href="musical-chairs/">
@@ -336,5 +329,11 @@
     </footer>
   </div>
   <script src="share.js" defer></script>
+  <script type="module">
+    import { mountMusicalChairs } from './musical-chairs/film-player.js';
+    mountMusicalChairs(document.getElementById('musical-chairs-player'), {
+      basePath: './musical-chairs/',
+    });
+  </script>
 </body>
 </html>
