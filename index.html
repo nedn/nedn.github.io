@@ -77,15 +77,15 @@
           ></div>
           <div class="film-body">
             <div class="card-meta">
-              <span class="card-tag">Three.js &middot; Blender &middot; Real-Time 3D &middot; 1:44</span>
+              <span class="card-tag">Three.js &middot; Blender &middot; Live 3D &amp; Video &middot; 1:44</span>
             </div>
             <h3 class="card-title">
               <a class="card-title-link" href="musical-chairs/">Musical Chairs</a>
             </h3>
             <p class="card-description">
-              A real-time 3D short film about the rise of AI and what it does to
-              everyone&rsquo;s jobs, told as a game of musical chairs. Rendered live
-              in Three.js from Blender assets &mdash; best with sound on.
+              A short film about the rise of AI and what it does to everyone&rsquo;s
+              jobs, told as a game of musical chairs. Watch rendered live in Three.js
+              from Blender assets, or switch to the recorded Blender video. Best with sound on.
             </p>
             <div class="card-footer">
               <a class="card-action" href="musical-chairs/">
@@ -330,8 +330,8 @@
   </div>
   <script src="share.js" defer></script>
   <script type="module">
-    import { mountMusicalChairs } from './musical-chairs/film-player.js';
-    mountMusicalChairs(document.getElementById('musical-chairs-player'), {
+    import { mountMusicalChairsDual } from './musical-chairs/film-player.js';
+    mountMusicalChairsDual(document.getElementById('musical-chairs-player'), {
       basePath: './musical-chairs/',
     });
   </script>

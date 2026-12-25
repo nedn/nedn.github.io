@@ -1,4 +1,84 @@
 /* Real-time Three.js + Blender player for Musical Chairs */
+.mc-dual {
+  width: 100%;
+}
+
+.mc-mode-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.65rem 1rem;
+  background: var(--surface, #ffffff);
+  border-bottom: 1px solid var(--border, rgba(28, 25, 23, 0.09));
+}
+
+.mc-mode-switch {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px;
+  border-radius: 999px;
+  background: var(--bg, #f6f4ef);
+  border: 1px solid var(--border, rgba(28, 25, 23, 0.09));
+  gap: 2px;
+}
+
+.mc-mode-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.36rem;
+  padding: 0.34rem 0.78rem;
+  border: none;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink-secondary, #57534e);
+  font-family: var(--font-sans, "Inter", system-ui, sans-serif);
+  font-size: 0.78rem;
+  font-weight: 500;
+  line-height: 1.2;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color 160ms ease, background-color 160ms ease, box-shadow 160ms ease;
+}
+
+.mc-mode-btn svg {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+}
+
+.mc-mode-btn:hover {
+  color: var(--ink, #1c1917);
+}
+
+.mc-mode-btn.is-active {
+  background: var(--surface, #ffffff);
+  color: var(--accent, #b84a27);
+  box-shadow: 0 1px 3px rgba(28, 25, 23, 0.1);
+}
+
+.mc-mode-meta {
+  font-family: var(--font-sans, "Inter", system-ui, sans-serif);
+  font-size: 0.75rem;
+  color: var(--ink-muted, #78716c);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.mc-pane[hidden] {
+  display: none;
+}
+
+@media (max-width: 560px) {
+  .mc-mode-bar {
+    padding: 0.55rem 0.75rem;
+  }
+  .mc-mode-meta {
+    display: none;
+  }
+}
+
 .mc-stage {
   position: relative;
   width: 100%;

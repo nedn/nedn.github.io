@@ -606,3 +606,149 @@ export function mountMusicalChairs(container, options = {}) {
   window.__mcPlayer = api;
   return api;
 }
+
+export function mountMusicalChairsDual(rootEl, options = {}) {
+  const basePath = (options.basePath || './').replace(/\/?$/, '/');
+  const posterUrl = options.poster || `${basePath}poster.jpg`;
+  const videoUrl = options.video || `${basePath}musical-chairs.mp4`;
+  const params = new URLSearchParams(window.location.search);
+  const initialMode =
+    params.get('mode') === 'video' ? 'video' : options.defaultMode || '3d';
+
+  rootEl.classList.add('mc-dual');
+  rootEl.innerHTML = `
+    <div class="mc-mode-bar">
+      <div class="mc-mode-switch" role="tablist" aria-label="Playback version">
+        <button
+          type="button"
+          class="mc-mode-btn"
+          role="tab"
+          data-mode="3d"
+          aria-selected="true"
+        >
+          <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M9 2.2 15 5.6v6.8L9 15.8 3 12.4V5.6z" />
+            <path d="M3 5.6 9 9l6-3.4M9 9v6.8" />
+          </svg>
+          <span>Live 3D</span>
+        </button>
+        <button
+          type="button"
+          class="mc-mode-btn"
+          role="tab"
+          data-mode="video"
+          aria-selected="false"
+        >
+          <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2.2" y="3.8" width="13.6" height="10.4" rx="2" />
+            <path d="M7.5 6.8 11.8 9l-4.3 2.2z" fill="currentColor" stroke="none" />
+          </svg>
+          <span>Recorded Video</span>
+        </button>
+      </div>
+      <span class="mc-mode-meta">Three.js &middot; Real-time Blender GLB</span>
+    </div>
+    <div class="mc-pane mc-pane-3d"></div>
+    <div class="mc-pane mc-pane-video" hidden>
+      <video
+        class="film-video"
+        controls
+        playsinline
+        preload="none"
+        width="1920"
+        height="1080"
+        poster="${posterUrl}"
+        aria-label="Musical Chairs recorded Blender video"
+      >
+        <source src="${videoUrl}" type="video/mp4">
+        <a href="${videoUrl}">Download Musical Chairs MP4</a>
+      </video>
+    </div>
+  `;
+
+  const pane3d = rootEl.querySelector('.mc-pane-3d');
+  const paneVideo = rootEl.querySelector('.mc-pane-video');
+  const videoEl = paneVideo.querySelector('video');
+  const metaEl = rootEl.querySelector('.mc-mode-meta');
+  const modeBtns = Array.from(rootEl.querySelectorAll('.mc-mode-btn'));
+
+  const player3d = mountMusicalChairs(pane3d, { ...options, basePath, poster: posterUrl });
+  let mode = '3d';
+
+  function setMode(nextMode, { syncTime = true } = {}) {
+    if (nextMode !== '3d' && nextMode !== 'video') return;
+    const prevMode = mode;
+    mode = nextMode;
+
+    modeBtns.forEach((btn) => {
+      const active = btn.dataset.mode === mode;
+      btn.classList.toggle('is-active', active);
+      btn.setAttribute('aria-selected', String(active));
+    });
+
+    if (mode === 'video') {
+      const st = player3d.getState();
+      player3d.pause();
+      pane3d.hidden = true;
+      paneVideo.hidden = false;
+      metaEl.textContent = 'Blender EEVEE · Recorded 1080p MP4';
+      if (syncTime && prevMode === '3d' && st.hasStarted) {
+        const targetSec = st.currentFrame / FPS;
+        const applySeek = () => {
+          try {
+            videoEl.currentTime = targetSec;
+          } catch {}
+        };
+        if (videoEl.readyState >= 1) applySeek();
+        else {
+          videoEl.addEventListener('loadedmetadata', applySeek, { once: true });
+          videoEl.load();
+        }
+      }
+    } else {
+      const videoSec = videoEl.currentTime || 0;
+      const hadVideoProgress = prevMode === 'video' && videoSec > 0.25;
+      videoEl.pause();
+      paneVideo.hidden = true;
+      pane3d.hidden = false;
+      metaEl.textContent = 'Three.js · Real-time Blender GLB';
+      if (syncTime && hadVideoProgress && player3d.isReady()) {
+        player3d.seekFrame(videoSec * FPS, true);
+      }
+    }
+  }
+
+  modeBtns.forEach((btn) => {
+    btn.addEventListener('click', () => setMode(btn.dataset.mode));
+  });
+
+  setMode(initialMode, { syncTime: false });
+
+  const dualApi = {
+    setMode,
+    getMode: () => mode,
+    player3d,
+    video: videoEl,
+    seekScene: (s1to9, localOffset = 24) => {
+      const idx = Math.max(0, Math.min(8, s1to9 - 1));
+      if (mode === 'video') {
+        const sec = SCENE_OFFSETS[idx] / FPS;
+        const go = () => {
+          try {
+            videoEl.currentTime = sec;
+          } catch {}
+        };
+        if (videoEl.readyState >= 1) go();
+        else {
+          videoEl.addEventListener('loadedmetadata', go, { once: true });
+          videoEl.load();
+        }
+      } else {
+        player3d.seekScene(s1to9, localOffset);
+      }
+    },
+  };
+
+  window.__mcDual = dualApi;
+  return dualApi;
+}
