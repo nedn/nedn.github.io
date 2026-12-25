@@ -30,12 +30,12 @@
   >
   <style>
     :root {
-      --sand-top: #e7c28e;
-      --sand-mid: #d7ab72;
-      --sand-bot: #bc8a52;
+      --sand-top: #edd2a4;
+      --sand-mid: #dcb27a;
+      --sand-bot: #c18f56;
       --ink-dark: #141926;
-      --hud-bg: rgba(18, 24, 38, 0.72);
-      --hud-border: rgba(255, 255, 255, 0.18);
+      --hud-bg: rgba(15, 22, 36, 0.72);
+      --hud-border: rgba(255, 255, 255, 0.2);
       --gold: #ffd43b;
       --gold-deep: #f08c00;
       --blue: #2ba6ff;
@@ -59,7 +59,7 @@
       width: 100%;
       height: 100%;
       overflow: hidden;
-      background: radial-gradient(circle at 30% 15%, #e8c491 0%, #c8985f 55%, #8f643a 100%);
+      background: linear-gradient(180deg, var(--sand-top), var(--sand-mid) 55%, var(--sand-bot));
       font-family: var(--font-ui);
       color: #ffffff;
       touch-action: none;
@@ -86,7 +86,7 @@
       display: block;
       width: 100%;
       height: 100%;
-      cursor: grab;
+      cursor: ew-resize;
     }
 
     canvas#game-canvas:active {
@@ -125,7 +125,7 @@
       flex-direction: column;
       align-items: center;
       line-height: 0.88;
-      filter: drop-shadow(0 4px 0 rgba(12, 24, 48, 0.6));
+      filter: drop-shadow(0 4px 0 rgba(12, 24, 48, 0.58));
       transform: rotate(-2.5deg);
     }
 
@@ -135,10 +135,10 @@
       gap: 1px;
       font-family: var(--font-display);
       font-weight: 900;
-      font-size: clamp(20px, 3.2vw, 28px);
+      font-size: clamp(21px, 3.2vw, 29px);
       letter-spacing: 0.02em;
       color: #46c0ff;
-      -webkit-text-stroke: 2.2px #0c2246;
+      -webkit-text-stroke: 2.3px #0c2246;
       paint-order: stroke fill;
       text-shadow: 0 3px 0 #0c2246;
     }
@@ -166,11 +166,11 @@
       display: inline-flex;
       align-items: center;
       gap: 4px;
-      padding: 4px 9px;
+      padding: 4px 10px;
       border-radius: 999px;
-      background: rgba(18, 24, 38, 0.6);
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      color: rgba(255, 255, 255, 0.9);
+      background: rgba(15, 22, 36, 0.62);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      color: rgba(255, 255, 255, 0.92);
       text-decoration: none;
       font-size: 11px;
       font-weight: 600;
@@ -179,7 +179,7 @@
     }
 
     .home-pill:hover {
-      background: rgba(18, 24, 38, 0.85);
+      background: rgba(15, 22, 36, 0.88);
       transform: translateY(-1px);
     }
 
@@ -187,7 +187,7 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
       flex: 1;
       max-width: 340px;
       margin: 0 auto;
@@ -201,12 +201,12 @@
       border-radius: 999px;
       background: var(--hud-bg);
       border: 1px solid var(--hud-border);
-      backdrop-filter: blur(8px);
+      backdrop-filter: blur(10px);
       font-size: 12px;
       font-weight: 700;
       letter-spacing: 0.05em;
       text-transform: uppercase;
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.22);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22);
     }
 
     .stage-pill .stage-sub {
@@ -216,20 +216,21 @@
     .boss-bar-wrap {
       width: 100%;
       max-width: 260px;
-      background: rgba(16, 20, 32, 0.78);
-      border: 2px solid rgba(255, 255, 255, 0.22);
+      background: rgba(14, 18, 30, 0.8);
+      border: 2px solid rgba(255, 255, 255, 0.24);
       border-radius: 999px;
       height: 22px;
       position: relative;
       overflow: hidden;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.28);
+      box-shadow: 0 5px 14px rgba(0, 0, 0, 0.28);
     }
 
     .boss-bar-fill {
       height: 100%;
       width: 100%;
-      background: linear-gradient(90deg, #ff2d3d, #ff6b35);
-      transition: width 100ms linear;
+      background: linear-gradient(90deg, #ff2436, #ff6a2b 65%, #ff9838);
+      transition: width 90ms linear;
+      box-shadow: inset 0 2px 4px rgba(255, 255, 255, 0.35);
     }
 
     .boss-bar-label {
@@ -241,7 +242,7 @@
       font-size: 11px;
       font-weight: 800;
       letter-spacing: 0.04em;
-      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.85);
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9);
     }
 
     .army-counts {
@@ -256,11 +257,12 @@
       display: inline-flex;
       align-items: center;
       gap: 5px;
-      padding: 3px 9px;
+      padding: 3px 10px;
       border-radius: 999px;
-      background: rgba(18, 24, 38, 0.7);
-      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(15, 22, 36, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.18);
       font-variant-numeric: tabular-nums;
+      backdrop-filter: blur(8px);
     }
 
     .army-dot {
@@ -271,12 +273,12 @@
 
     .army-dot.blue {
       background: #38b6ff;
-      box-shadow: 0 0 8px rgba(56, 182, 255, 0.8);
+      box-shadow: 0 0 8px rgba(56, 182, 255, 0.9);
     }
 
     .army-dot.red {
       background: #ff3b47;
-      box-shadow: 0 0 8px rgba(255, 59, 71, 0.8);
+      box-shadow: 0 0 8px rgba(255, 59, 71, 0.9);
     }
 
     .hud-right {
@@ -294,13 +296,13 @@
       padding: 5px 12px;
       border-radius: 999px;
       background: var(--hud-bg);
-      border: 1px solid rgba(255, 212, 59, 0.45);
+      border: 1px solid rgba(255, 212, 59, 0.5);
       font-weight: 800;
       font-size: 13px;
       color: #ffe066;
       font-variant-numeric: tabular-nums;
-      backdrop-filter: blur(8px);
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.22);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.22);
     }
 
     .coin-icon {
@@ -326,8 +328,8 @@
       height: 32px;
       padding: 0 10px;
       border-radius: 10px;
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      background: rgba(18, 24, 38, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      background: rgba(15, 22, 36, 0.74);
       color: #fff;
       font-size: 11px;
       font-weight: 700;
@@ -337,13 +339,13 @@
     }
 
     .icon-btn:hover {
-      background: rgba(28, 38, 58, 0.9);
+      background: rgba(28, 38, 58, 0.92);
       transform: translateY(-1px);
     }
 
     .icon-btn.active {
-      background: rgba(43, 166, 255, 0.85);
-      border-color: rgba(255, 255, 255, 0.55);
+      background: linear-gradient(180deg, #3fb8ff, #1782e6);
+      border-color: rgba(255, 255, 255, 0.58);
       color: #fff;
     }
 
@@ -368,15 +370,15 @@
       gap: 7px;
       padding: 5px 10px;
       border-radius: 10px;
-      background: rgba(18, 24, 38, 0.72);
-      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(15, 22, 36, 0.74);
+      border: 1px solid rgba(255, 255, 255, 0.2);
       backdrop-filter: blur(8px);
       font-size: 11px;
       font-weight: 700;
     }
 
     .defense-bar {
-      width: 78px;
+      width: 82px;
       height: 8px;
       background: rgba(255, 255, 255, 0.16);
       border-radius: 999px;
@@ -396,30 +398,37 @@
       gap: 6px;
       padding: 5px 10px;
       border-radius: 10px;
-      background: rgba(18, 24, 38, 0.72);
-      border: 1px solid rgba(70, 192, 255, 0.45);
+      background: rgba(15, 22, 36, 0.76);
+      border: 1px solid rgba(70, 192, 255, 0.48);
       backdrop-filter: blur(8px);
       font-size: 11px;
       font-weight: 800;
       color: #8ee0ff;
+      transition: border-color 180ms ease, color 180ms ease, box-shadow 180ms ease;
+    }
+
+    .cannon-tier-pill.overdrive {
+      border-color: #ffe066;
+      color: #fff3b0;
+      box-shadow: 0 0 14px rgba(255, 212, 59, 0.45);
     }
 
     .drag-hint {
       position: absolute;
       left: 50%;
-      bottom: 78px;
+      bottom: 72px;
       transform: translateX(-50%);
       padding: 7px 16px;
       border-radius: 999px;
-      background: rgba(16, 22, 36, 0.76);
-      border: 1px solid rgba(255, 255, 255, 0.24);
-      font-size: 13px;
+      background: rgba(14, 20, 34, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.26);
+      font-size: 12.5px;
       font-weight: 700;
       letter-spacing: 0.02em;
       color: #fff;
       white-space: nowrap;
       backdrop-filter: blur(8px);
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.32);
       transition: opacity 350ms ease, transform 350ms ease;
       pointer-events: none;
     }
@@ -429,17 +438,49 @@
       transform: translate(-50%, 10px);
     }
 
+    .right-controls {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 7px;
+      pointer-events: auto;
+    }
+
+    .lane-quick-row {
+      display: flex;
+      gap: 5px;
+    }
+
+    .lane-btn {
+      padding: 4px 9px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(15, 22, 36, 0.68);
+      color: rgba(255, 255, 255, 0.85);
+      font-size: 10.5px;
+      font-weight: 800;
+      cursor: pointer;
+      backdrop-filter: blur(8px);
+      transition: transform 100ms ease, background 120ms ease, border-color 120ms ease;
+    }
+
+    .lane-btn:hover {
+      background: rgba(43, 166, 255, 0.55);
+      border-color: rgba(255, 255, 255, 0.5);
+      transform: translateY(-1px);
+    }
+
     .champ-btn {
       pointer-events: auto;
       position: relative;
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      padding: 9px 15px;
+      padding: 10px 16px;
       border-radius: 14px;
-      border: 2px solid rgba(255, 255, 255, 0.24);
-      background: rgba(18, 24, 38, 0.78);
-      color: rgba(255, 255, 255, 0.85);
+      border: 2px solid rgba(255, 255, 255, 0.26);
+      background: rgba(15, 22, 36, 0.8);
+      color: rgba(255, 255, 255, 0.88);
       font-family: var(--font-display);
       font-weight: 800;
       font-size: 13px;
@@ -454,7 +495,7 @@
       position: absolute;
       inset: 0;
       width: 0%;
-      background: linear-gradient(90deg, rgba(43, 166, 255, 0.55), rgba(255, 212, 59, 0.85));
+      background: linear-gradient(90deg, rgba(43, 166, 255, 0.62), rgba(255, 212, 59, 0.9));
       z-index: 0;
       transition: width 90ms linear;
     }
@@ -467,20 +508,20 @@
     .champ-btn.ready {
       border-color: #ffe066;
       color: #fff;
-      box-shadow: 0 0 22px rgba(255, 212, 59, 0.75);
-      animation: champPulse 0.9s ease-in-out infinite alternate;
+      box-shadow: 0 0 24px rgba(255, 212, 59, 0.82);
+      animation: champPulse 0.85s ease-in-out infinite alternate;
     }
 
     .champ-btn.ready:hover {
-      transform: scale(1.04);
+      transform: scale(1.05);
     }
 
     @keyframes champPulse {
       from { transform: scale(1); }
-      to { transform: scale(1.05); }
+      to { transform: scale(1.055); }
     }
 
-    /* Overlay Modals (Title / Victory / Game Over) */
+    /* Overlay Modals */
     .overlay {
       position: absolute;
       inset: 0;
@@ -489,8 +530,8 @@
       align-items: center;
       justify-content: center;
       padding: 20px;
-      background: rgba(16, 18, 28, 0.52);
-      backdrop-filter: blur(6px);
+      background: rgba(14, 18, 30, 0.5);
+      backdrop-filter: blur(7px);
       transition: opacity 220ms ease;
     }
 
@@ -500,13 +541,13 @@
     }
 
     .modal-card {
-      width: min(410px, 100%);
-      background: linear-gradient(180deg, #1d2842 0%, #131b2e 100%);
-      border: 2px solid rgba(255, 255, 255, 0.2);
+      width: min(420px, 100%);
+      background: linear-gradient(180deg, #1d2944 0%, #121a2e 100%);
+      border: 2px solid rgba(255, 255, 255, 0.22);
       border-radius: 24px;
       padding: 24px 22px 22px;
       text-align: center;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.58);
     }
 
     .modal-logo {
@@ -543,9 +584,9 @@
 
     .modal-desc {
       margin: 0 0 16px;
-      font-size: 14px;
+      font-size: 13.5px;
       line-height: 1.5;
-      color: rgba(235, 242, 255, 0.86);
+      color: rgba(235, 242, 255, 0.88);
     }
 
     .tips-grid {
@@ -557,12 +598,12 @@
 
     .tip-box {
       background: rgba(255, 255, 255, 0.07);
-      border: 1px solid rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.13);
       border-radius: 12px;
       padding: 10px 6px;
       font-size: 11px;
       line-height: 1.35;
-      color: rgba(255, 255, 255, 0.88);
+      color: rgba(255, 255, 255, 0.9);
     }
 
     .tip-badge {
@@ -574,7 +615,7 @@
       font-size: 13px;
       margin-bottom: 5px;
       color: #fff;
-      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);
     }
 
     .tip-badge.yellow { background: #f5b800; color: #1b1400; text-shadow: none; }
@@ -641,22 +682,9 @@
       cursor: not-allowed;
     }
 
-    .upg-name {
-      font-size: 11px;
-      font-weight: 800;
-    }
-
-    .upg-lvl {
-      font-size: 10px;
-      color: #7cd4ff;
-      font-weight: 700;
-    }
-
-    .upg-cost {
-      font-size: 11px;
-      font-weight: 800;
-      color: #ffe066;
-    }
+    .upg-name { font-size: 11px; font-weight: 800; }
+    .upg-lvl { font-size: 10px; color: #7cd4ff; font-weight: 700; }
+    .upg-cost { font-size: 11px; font-weight: 800; color: #ffe066; }
 
     .primary-btn {
       width: 100%;
@@ -671,7 +699,7 @@
       letter-spacing: 0.04em;
       text-transform: uppercase;
       cursor: pointer;
-      box-shadow: 0 5px 0 #074494, 0 12px 24px rgba(14, 118, 232, 0.42);
+      box-shadow: 0 5px 0 #074494, 0 12px 24px rgba(14, 118, 232, 0.44);
       transition: transform 100ms ease, filter 120ms ease;
     }
 
@@ -698,7 +726,7 @@
       border-radius: 999px;
       border: 1px solid rgba(255, 255, 255, 0.2);
       background: rgba(255, 255, 255, 0.07);
-      color: rgba(255, 255, 255, 0.8);
+      color: rgba(255, 255, 255, 0.82);
       font-size: 11px;
       font-weight: 700;
       cursor: pointer;
@@ -716,6 +744,7 @@
       .boss-bar-wrap { max-width: 175px; height: 19px; }
       .icon-btn { padding: 0 8px; font-size: 10.5px; height: 30px; }
       .champ-btn { padding: 8px 12px; font-size: 12px; }
+      .lane-quick-row { display: none; }
     }
   </style>
 </head>
@@ -764,14 +793,14 @@
               <span id="coin-count">0</span>
             </div>
             <div class="hud-btn-row">
-              <button type="button" class="icon-btn active" id="autofire-btn" title="Toggle Auto-Fire">AUTO</button>
+              <button type="button" class="icon-btn active" id="autofire-btn" title="Toggle Auto-Fire (hold click for Overdrive)">AUTO</button>
               <button type="button" class="icon-btn active" id="sound-btn" title="Toggle Sound">SFX</button>
               <button type="button" class="icon-btn" id="restart-btn" title="Restart Stage">&#8635;</button>
             </div>
           </div>
         </div>
 
-        <div class="drag-hint" id="drag-hint">Drag or move &larr; &rarr; to aim &amp; fire</div>
+        <div class="drag-hint" id="drag-hint">Slide mouse / drag to steer &middot; Hold for Overdrive &middot; Space for Giant</div>
 
         <div class="hud-bottom">
           <div class="status-stack">
@@ -782,10 +811,17 @@
             </div>
           </div>
 
-          <button type="button" class="champ-btn" id="champ-btn" title="Launch Giant Champion (Space)">
-            <div class="champ-btn-fill" id="champ-btn-fill"></div>
-            <span id="champ-btn-label">GIANT 0%</span>
-          </button>
+          <div class="right-controls">
+            <div class="lane-quick-row" aria-label="Quick lane snap">
+              <button type="button" class="lane-btn" data-lane="-2.05" title="Snap to Left Lane (1)">1: +1</button>
+              <button type="button" class="lane-btn" data-lane="0" title="Snap to Center Lane (2)">2: &times;GATES</button>
+              <button type="button" class="lane-btn" data-lane="2.15" title="Snap to Right Lane (3)">3: PODS</button>
+            </div>
+            <button type="button" class="champ-btn" id="champ-btn" title="Launch Giant Champion (Space or Right-Click)">
+              <div class="champ-btn-fill" id="champ-btn-fill"></div>
+              <span id="champ-btn-label">GIANT 0%</span>
+            </button>
+          </div>
         </div>
       </div>
 
@@ -808,7 +844,7 @@
 
           <h1 class="modal-title" id="modal-title" style="display:none;">STAGE CLEAR!</h1>
           <p class="modal-desc" id="modal-desc">
-            Command your wheeled cannon across the desert highway! Smash yellow <strong>+1</strong> blocks to evolve your barrels, multiply blue mobs through <strong>&times;3 / &times;4</strong> gates, and shatter the orange <strong>Champion</strong> pod!
+            Command your wheeled cannon across the desert highway! Smash yellow <strong>+1</strong> stacks to evolve your barrels, hold to activate <strong>Overdrive</strong>, multiply blue mobs through <strong>&times;3 / &times;4</strong> gates, and shatter orange <strong>Champion</strong> pods!
           </p>
 
           <div class="tips-grid" id="tips-grid">
@@ -818,7 +854,7 @@
             </div>
             <div class="tip-box">
               <div class="tip-badge green">&times;4</div>
-              <div>Fire through gates to grow a huge swarm</div>
+              <div>Chain gates for massive &times;12 swarm combos</div>
             </div>
             <div class="tip-box">
               <div class="tip-badge orange">99</div>
@@ -903,7 +939,7 @@
     const save = loadSave();
 
     // =========================================================================
-    // SYNTHESIZED WEB AUDIO (ZERO EXTERNAL FILES)
+    // SYNTHESIZED WEB AUDIO (PUNCHY ARCADE SFX)
     // =========================================================================
     class SoundFX {
       constructor() {
@@ -941,54 +977,54 @@
         osc.stop(now + dur + 0.01);
       }
 
-      shot(tier) {
+      shot(tier, overdrive = false) {
         const t = performance.now();
-        if (t - this.lastShot < 68) return;
+        if (t - this.lastShot < (overdrive ? 52 : 68)) return;
         this.lastShot = t;
-        this.tone(240 + tier * 24, 115, 0.065, "triangle", 0.048);
+        this.tone((overdrive ? 290 : 235) + tier * 24, 110, 0.06, "triangle", overdrive ? 0.052 : 0.044);
       }
 
-      multiply(mult) {
+      multiply(mult, combo = false) {
         const t = performance.now();
-        if (t - this.lastPop < 55) return;
+        if (t - this.lastPop < 50) return;
         this.lastPop = t;
-        const base = 420 + Math.min(mult, 10) * 42;
-        this.tone(base, base * 1.48, 0.09, "sine", 0.065);
+        const base = (combo ? 580 : 420) + Math.min(mult, 12) * 38;
+        this.tone(base, base * 1.55, 0.095, "sine", combo ? 0.08 : 0.06);
       }
 
       pop() {
         const t = performance.now();
         if (t - this.lastHit < 45) return;
         this.lastHit = t;
-        this.tone(310 + Math.random() * 110, 140, 0.055, "square", 0.024);
+        this.tone(300 + Math.random() * 120, 130, 0.05, "square", 0.022);
       }
 
       crateBreak() {
-        this.tone(190, 62, 0.14, "sawtooth", 0.085);
-        this.tone(520, 880, 0.12, "triangle", 0.075);
+        this.tone(185, 58, 0.15, "sawtooth", 0.085);
+        this.tone(540, 920, 0.13, "triangle", 0.075);
       }
 
       podTick() {
         const t = performance.now();
-        if (t - this.lastHit < 40) return;
+        if (t - this.lastHit < 38) return;
         this.lastHit = t;
-        this.tone(760, 1080, 0.045, "sine", 0.036);
+        this.tone(780, 1120, 0.045, "sine", 0.036);
       }
 
       podShatter() {
-        this.tone(320, 960, 0.25, "triangle", 0.12);
-        setTimeout(() => this.tone(540, 1280, 0.3, "sine", 0.11), 65);
-        setTimeout(() => this.tone(140, 52, 0.24, "sawtooth", 0.09), 20);
+        this.tone(320, 980, 0.26, "triangle", 0.12);
+        setTimeout(() => this.tone(560, 1320, 0.3, "sine", 0.11), 65);
+        setTimeout(() => this.tone(140, 50, 0.25, "sawtooth", 0.09), 20);
       }
 
       championLaunch() {
-        this.tone(160, 420, 0.22, "sawtooth", 0.095);
-        setTimeout(() => this.tone(440, 660, 0.22, "triangle", 0.09), 70);
+        this.tone(155, 440, 0.22, "sawtooth", 0.095);
+        setTimeout(() => this.tone(440, 680, 0.24, "triangle", 0.09), 65);
       }
 
       victory() {
         [523, 659, 784, 1046].forEach((f, i) => {
-          setTimeout(() => this.tone(f, f * 1.04, 0.22, "triangle", 0.09), i * 95);
+          setTimeout(() => this.tone(f, f * 1.05, 0.24, "triangle", 0.09), i * 95);
         });
       }
 
@@ -1002,7 +1038,7 @@
     const sfx = new SoundFX();
 
     // =========================================================================
-    // STAGE DEFINITIONS (STAGE 1 DIRECTLY RECREATES THE ICONIC SCREENSHOT!)
+    // STAGE DEFINITIONS (5 ESCALATING STAGES)
     // =========================================================================
     const STAGES = [
       {
@@ -1016,23 +1052,23 @@
         bruteChance: 0.03,
         coinReward: 95,
         crates: [
-          { x: -2.0, z: 4.5, hp: 5, xp: 1 },
-          { x: -2.0, z: 5.7, hp: 6, xp: 1 },
-          { x: -2.0, z: 6.9, hp: 7, xp: 1 },
-          { x: -2.0, z: 8.1, hp: 8, xp: 1 },
-          { x: -2.0, z: 9.3, hp: 9, xp: 1 },
-          { x: -2.0, z: 10.5, hp: 10, xp: 1 },
-          { x: -2.0, z: 11.7, hp: 11, xp: 1 },
-          { x: -2.0, z: 12.9, hp: 13, xp: 1 },
-          { x: -2.0, z: 14.1, hp: 15, xp: 2 },
+          { x: -2.05, z: 4.5, hp: 5, xp: 1 },
+          { x: -2.05, z: 5.55, hp: 6, xp: 1 },
+          { x: -2.05, z: 6.6, hp: 7, xp: 1 },
+          { x: -2.05, z: 7.65, hp: 8, xp: 1 },
+          { x: -2.05, z: 8.7, hp: 9, xp: 1 },
+          { x: -2.05, z: 9.75, hp: 10, xp: 1 },
+          { x: -2.05, z: 10.8, hp: 11, xp: 1 },
+          { x: -2.05, z: 11.85, hp: 13, xp: 1 },
+          { x: -2.05, z: 12.9, hp: 15, xp: 2 },
         ],
         gates: [
-          { x: 0.0, z: 7.6, width: 2.05, op: "mul", val: 3, color: "green", moveAmp: 0, moveSpeed: 0 },
-          { x: 0.0, z: 13.8, width: 2.05, op: "mul", val: 4, color: "green", moveAmp: 0, moveSpeed: 0 },
+          { x: 0.0, z: 7.6, width: 2.1, op: "mul", val: 3, color: "green", moveAmp: 0, moveSpeed: 0 },
+          { x: 0.0, z: 13.8, width: 2.1, op: "mul", val: 4, color: "green", moveAmp: 0, moveSpeed: 0 },
         ],
         pods: [
-          { x: 2.15, z: 6.2, count: 28, hero: "pirate", label: "PIRATE" },
-          { x: 2.15, z: 12.4, count: 65, hero: "knight", label: "TITAN" },
+          { x: 2.2, z: 6.2, count: 28, hero: "pirate", label: "PIRATE" },
+          { x: 2.2, z: 12.4, count: 65, hero: "knight", label: "TITAN" },
         ],
       },
       {
@@ -1046,21 +1082,21 @@
         bruteChance: 0.06,
         coinReward: 145,
         crates: [
-          { x: -2.0, z: 4.4, hp: 7, xp: 1 },
-          { x: -2.0, z: 5.7, hp: 8, xp: 1 },
-          { x: -2.0, z: 7.0, hp: 9, xp: 1 },
-          { x: -2.0, z: 8.3, hp: 11, xp: 1 },
-          { x: -2.0, z: 9.6, hp: 12, xp: 1 },
-          { x: -2.0, z: 10.9, hp: 14, xp: 2 },
+          { x: -2.05, z: 4.4, hp: 7, xp: 1 },
+          { x: -2.05, z: 5.55, hp: 8, xp: 1 },
+          { x: -2.05, z: 6.7, hp: 9, xp: 1 },
+          { x: -2.05, z: 7.85, hp: 11, xp: 1 },
+          { x: -2.05, z: 9.0, hp: 12, xp: 1 },
+          { x: -2.05, z: 10.15, hp: 14, xp: 2 },
         ],
         gates: [
-          { x: 0.0, z: 7.4, width: 2.0, op: "mul", val: 3, color: "blue", moveAmp: 1.4, moveSpeed: 1.0 },
-          { x: 0.0, z: 13.6, width: 2.05, op: "mul", val: 4, color: "green", moveAmp: 1.3, moveSpeed: -0.85 },
-          { x: -2.0, z: 17.6, width: 1.8, op: "add", val: 8, color: "blue", moveAmp: 0, moveSpeed: 0 },
+          { x: 0.0, z: 7.4, width: 2.05, op: "mul", val: 3, color: "blue", moveAmp: 1.4, moveSpeed: 1.0 },
+          { x: 0.0, z: 13.6, width: 2.1, op: "mul", val: 4, color: "green", moveAmp: 1.3, moveSpeed: -0.85 },
+          { x: -2.05, z: 17.6, width: 1.85, op: "add", val: 8, color: "blue", moveAmp: 0, moveSpeed: 0 },
         ],
         pods: [
-          { x: 2.15, z: 5.6, count: 38, hero: "pirate", label: "PIRATE" },
-          { x: 2.15, z: 11.4, count: 78, hero: "knight", label: "KNIGHT" },
+          { x: 2.2, z: 5.6, count: 38, hero: "pirate", label: "PIRATE" },
+          { x: 2.2, z: 11.4, count: 78, hero: "knight", label: "KNIGHT" },
         ],
       },
       {
@@ -1074,22 +1110,22 @@
         bruteChance: 0.09,
         coinReward: 210,
         crates: [
-          { x: -2.05, z: 4.5, hp: 8, xp: 1 },
-          { x: -2.05, z: 5.8, hp: 10, xp: 1 },
-          { x: -2.05, z: 7.1, hp: 12, xp: 1 },
-          { x: -2.05, z: 8.4, hp: 14, xp: 2 },
-          { x: 2.05, z: 4.5, hp: 8, xp: 1 },
-          { x: 2.05, z: 5.8, hp: 11, xp: 1 },
-          { x: 2.05, z: 7.1, hp: 13, xp: 2 },
+          { x: -2.1, z: 4.5, hp: 8, xp: 1 },
+          { x: -2.1, z: 5.65, hp: 10, xp: 1 },
+          { x: -2.1, z: 6.8, hp: 12, xp: 1 },
+          { x: -2.1, z: 7.95, hp: 14, xp: 2 },
+          { x: 2.1, z: 4.5, hp: 8, xp: 1 },
+          { x: 2.1, z: 5.65, hp: 11, xp: 1 },
+          { x: 2.1, z: 6.8, hp: 13, xp: 2 },
         ],
         gates: [
-          { x: 0.0, z: 8.4, width: 2.05, op: "mul", val: 4, color: "green", moveAmp: 0.7, moveSpeed: 0.85 },
-          { x: -1.3, z: 14.6, width: 1.9, op: "mul", val: 3, color: "blue", moveAmp: 0, moveSpeed: 0 },
-          { x: 1.3, z: 14.6, width: 1.9, op: "mul", val: 5, color: "green", moveAmp: 0, moveSpeed: 0 },
+          { x: 0.0, z: 8.4, width: 2.1, op: "mul", val: 4, color: "green", moveAmp: 0.7, moveSpeed: 0.85 },
+          { x: -1.3, z: 14.6, width: 1.95, op: "mul", val: 3, color: "blue", moveAmp: 0, moveSpeed: 0 },
+          { x: 1.3, z: 14.6, width: 1.95, op: "mul", val: 5, color: "green", moveAmp: 0, moveSpeed: 0 },
         ],
         pods: [
-          { x: 2.1, z: 10.6, count: 55, hero: "pirate", label: "PIRATE" },
-          { x: -2.1, z: 11.8, count: 75, hero: "knight", label: "KNIGHT" },
+          { x: 2.15, z: 10.6, count: 55, hero: "pirate", label: "PIRATE" },
+          { x: -2.15, z: 11.8, count: 75, hero: "knight", label: "KNIGHT" },
         ],
       },
       {
@@ -1103,21 +1139,21 @@
         bruteChance: 0.11,
         coinReward: 300,
         crates: [
-          { x: -2.05, z: 4.2, hp: 9, xp: 1 },
-          { x: -2.05, z: 5.4, hp: 11, xp: 1 },
-          { x: -2.05, z: 6.6, hp: 13, xp: 1 },
-          { x: -2.05, z: 7.8, hp: 15, xp: 2 },
-          { x: -2.05, z: 9.0, hp: 17, xp: 2 },
-          { x: -2.05, z: 10.2, hp: 19, xp: 2 },
+          { x: -2.1, z: 4.2, hp: 9, xp: 1 },
+          { x: -2.1, z: 5.3, hp: 11, xp: 1 },
+          { x: -2.1, z: 6.4, hp: 13, xp: 1 },
+          { x: -2.1, z: 7.5, hp: 15, xp: 2 },
+          { x: -2.1, z: 8.6, hp: 17, xp: 2 },
+          { x: -2.1, z: 9.7, hp: 19, xp: 2 },
         ],
         gates: [
-          { x: 0.0, z: 7.4, width: 2.0, op: "mul", val: 3, color: "blue", moveAmp: 1.2, moveSpeed: 1.1 },
-          { x: 0.0, z: 12.6, width: 2.05, op: "mul", val: 5, color: "green", moveAmp: 1.05, moveSpeed: -0.95 },
-          { x: 0.0, z: 17.6, width: 2.2, op: "mul", val: 6, color: "gold", moveAmp: 0.85, moveSpeed: 0.8 },
+          { x: 0.0, z: 7.4, width: 2.05, op: "mul", val: 3, color: "blue", moveAmp: 1.2, moveSpeed: 1.1 },
+          { x: 0.0, z: 12.6, width: 2.1, op: "mul", val: 5, color: "green", moveAmp: 1.05, moveSpeed: -0.95 },
+          { x: 0.0, z: 17.6, width: 2.25, op: "mul", val: 6, color: "gold", moveAmp: 0.85, moveSpeed: 0.8 },
         ],
         pods: [
-          { x: 2.15, z: 5.8, count: 50, hero: "pirate", label: "PIRATE" },
-          { x: 2.15, z: 11.2, count: 90, hero: "knight", label: "TITAN" },
+          { x: 2.2, z: 5.8, count: 50, hero: "pirate", label: "PIRATE" },
+          { x: 2.2, z: 11.2, count: 90, hero: "knight", label: "TITAN" },
         ],
       },
       {
@@ -1131,38 +1167,43 @@
         bruteChance: 0.14,
         coinReward: 450,
         crates: [
-          { x: -2.05, z: 4.0, hp: 10, xp: 1 },
-          { x: -2.05, z: 5.2, hp: 12, xp: 1 },
-          { x: -2.05, z: 6.4, hp: 14, xp: 1 },
-          { x: -2.05, z: 7.6, hp: 17, xp: 2 },
-          { x: -2.05, z: 8.8, hp: 19, xp: 2 },
-          { x: -2.05, z: 10.0, hp: 22, xp: 2 },
-          { x: -2.05, z: 11.2, hp: 25, xp: 2 },
+          { x: -2.1, z: 4.0, hp: 10, xp: 1 },
+          { x: -2.1, z: 5.1, hp: 12, xp: 1 },
+          { x: -2.1, z: 6.2, hp: 14, xp: 1 },
+          { x: -2.1, z: 7.3, hp: 17, xp: 2 },
+          { x: -2.1, z: 8.4, hp: 19, xp: 2 },
+          { x: -2.1, z: 9.5, hp: 22, xp: 2 },
+          { x: -2.1, z: 10.6, hp: 25, xp: 2 },
         ],
         gates: [
-          { x: -0.2, z: 7.2, width: 2.0, op: "mul", val: 4, color: "green", moveAmp: 1.35, moveSpeed: 1.2 },
-          { x: 0.2, z: 12.6, width: 2.1, op: "mul", val: 5, color: "blue", moveAmp: 1.3, moveSpeed: -1.05 },
-          { x: 0.0, z: 17.8, width: 2.25, op: "mul", val: 6, color: "gold", moveAmp: 0.9, moveSpeed: 0.9 },
+          { x: -0.2, z: 7.2, width: 2.05, op: "mul", val: 4, color: "green", moveAmp: 1.35, moveSpeed: 1.2 },
+          { x: 0.2, z: 12.6, width: 2.15, op: "mul", val: 5, color: "blue", moveAmp: 1.3, moveSpeed: -1.05 },
+          { x: 0.0, z: 17.8, width: 2.3, op: "mul", val: 6, color: "gold", moveAmp: 0.9, moveSpeed: 0.9 },
         ],
         pods: [
-          { x: 2.15, z: 5.5, count: 48, hero: "pirate", label: "PIRATE" },
-          { x: 2.15, z: 10.2, count: 72, hero: "knight", label: "KNIGHT" },
-          { x: 2.15, z: 15.0, count: 99, hero: "pirate", label: "CAPTAIN" },
+          { x: 2.2, z: 5.5, count: 48, hero: "pirate", label: "PIRATE" },
+          { x: 2.2, z: 10.2, count: 72, hero: "knight", label: "KNIGHT" },
+          { x: 2.2, z: 15.0, count: 99, hero: "pirate", label: "CAPTAIN" },
         ],
       },
     ];
 
     // =========================================================================
-    // 3D PERSPECTIVE CAMERA (MATCHES SCREENSHOT'S ANGLED BOTTOM-LEFT -> TOP-RIGHT VIEW)
+    // 3D PERSPECTIVE CAMERA WITH DYNAMIC SWAY & ZOOM PUNCH
     // =========================================================================
     class Camera3D {
       constructor() {
         this.w = 1280;
         this.h = 720;
-        this.pos = { x: 2.75, y: 11.2, z: -10.5 };
-        this.target = { x: -0.45, y: 0.25, z: 9.0 };
-        this.fov = 820;
-        this.yOffset = 0.50;
+        this.basePos = { x: 2.25, y: 11.4, z: -10.0 };
+        this.baseTarget = { x: -0.35, y: 0.2, z: 8.9 };
+        this.pos = { ...this.basePos };
+        this.target = { ...this.baseTarget };
+        this.baseFov = 854;
+        this.fov = 854;
+        this.yOffset = 0.52;
+        this.swayX = 0;
+        this.zoomPunch = 0;
         this.shakeX = 0;
         this.shakeY = 0;
         this.updateBasis();
@@ -1172,23 +1213,33 @@
         this.w = w;
         this.h = h;
         const aspect = w / Math.max(1, h);
-        // Adapt framing seamlessly between portrait phone and wide desktop
         if (aspect < 0.72) {
-          this.pos = { x: 2.0, y: 12.6, z: -10.8 };
-          this.target = { x: -0.35, y: 0.2, z: 9.6 };
-          this.fov = w * 1.78;
-          this.yOffset = 0.52;
+          this.basePos = { x: 1.7, y: 13.0, z: -10.8 };
+          this.baseTarget = { x: -0.25, y: 0.2, z: 9.5 };
+          this.baseFov = w * 1.78;
+          this.yOffset = 0.525;
         } else if (aspect < 1.15) {
-          this.pos = { x: 2.45, y: 11.6, z: -10.4 };
-          this.target = { x: -0.4, y: 0.22, z: 9.2 };
-          this.fov = Math.min(w, h) * 1.32;
-          this.yOffset = 0.51;
+          this.basePos = { x: 2.05, y: 11.8, z: -10.2 };
+          this.baseTarget = { x: -0.3, y: 0.2, z: 9.1 };
+          this.baseFov = Math.min(w, h) * 1.38;
+          this.yOffset = 0.52;
         } else {
-          this.pos = { x: 2.75, y: 11.2, z: -10.5 };
-          this.target = { x: -0.45, y: 0.25, z: 9.0 };
-          this.fov = h * 1.16;
-          this.yOffset = 0.50;
+          this.basePos = { x: 2.25, y: 11.4, z: -10.0 };
+          this.baseTarget = { x: -0.35, y: 0.2, z: 8.9 };
+          this.baseFov = h * 1.22;
+          this.yOffset = 0.54;
         }
+        this.applyDynamic();
+      }
+
+      applyDynamic() {
+        this.pos.x = this.basePos.x + this.swayX * 0.36;
+        this.pos.y = this.basePos.y - this.zoomPunch * 0.45;
+        this.pos.z = this.basePos.z + this.zoomPunch * 0.55;
+        this.target.x = this.baseTarget.x + this.swayX * 0.22;
+        this.target.y = this.baseTarget.y;
+        this.target.z = this.baseTarget.z;
+        this.fov = this.baseFov * (1 + this.zoomPunch * 0.045);
         this.updateBasis();
       }
 
@@ -1199,14 +1250,12 @@
         const fl = Math.hypot(fx, fy, fz) || 1;
         this.fwd = { x: fx / fl, y: fy / fl, z: fz / fl };
 
-        // World up = (0, 1, 0); right = normalize(cross(up, fwd)) so +X goes screen-right
         const rx = this.fwd.z;
         const ry = 0;
         const rz = -this.fwd.x;
         const rl = Math.hypot(rx, rz) || 1;
         this.right = { x: rx / rl, y: ry, z: rz / rl };
 
-        // up = cross(fwd, right)
         this.up = {
           x: this.fwd.y * this.right.z - this.fwd.z * this.right.y,
           y: this.fwd.z * this.right.x - this.fwd.x * this.right.z,
@@ -1232,15 +1281,15 @@
       }
 
       screenXToRailX(sx) {
-        const left = this.project(-2.75, 0, 0.2).sx;
-        const right = this.project(2.75, 0, 0.2).sx;
+        const left = this.project(-2.85, 0, 0.35).sx;
+        const right = this.project(2.85, 0, 0.35).sx;
         const t = (sx - left) / Math.max(1, right - left);
-        return Math.max(-2.72, Math.min(2.72, -2.75 + t * 5.5));
+        return Math.max(-2.82, Math.min(2.82, -2.85 + t * 5.7));
       }
     }
 
     // =========================================================================
-    // PRE-RENDERED HIGH-DPI CARTOON SPRITE CACHE (60 FPS FOR 1,000+ MOBS!)
+    // PROCEDURAL TEXTURE PATTERNS & 3D VINYL-TOY SPRITE CACHE (4-FRAME BOUNCE!)
     // =========================================================================
     function makeCanvas(w, h) {
       const c = document.createElement("canvas");
@@ -1249,165 +1298,236 @@
       return c;
     }
 
-    function createMobSprite(palette, frame, isBig = false, style = "normal") {
-      const S = isBig ? 128 : 64;
+    function createGrainPattern(ctxRef, size, baseAlpha, warm = true) {
+      const c = makeCanvas(size, size);
+      const g = c.getContext("2d");
+      for (let i = 0; i < size * size * 0.24; i++) {
+        const x = Math.random() * size;
+        const y = Math.random() * size;
+        const bright = Math.random() > 0.5;
+        g.fillStyle = warm
+          ? (bright ? `rgba(255, 245, 220, ${baseAlpha})` : `rgba(130, 82, 34, ${baseAlpha})`)
+          : (bright ? `rgba(255, 255, 255, ${baseAlpha})` : `rgba(25, 22, 32, ${baseAlpha * 1.15})`);
+        g.fillRect(x, y, 1.5, 1.5);
+      }
+      return ctxRef.createPattern(c, "repeat");
+    }
+
+    function createToyMobSprite(palette, frameIdx, isBig = false, style = "normal") {
+      const S = isBig ? 140 : 76;
       const c = makeCanvas(S, S);
       const g = c.getContext("2d");
       const cx = S * 0.5;
-      const legSwing = frame === 0 ? 1 : -1;
+      const phase = (frameIdx / 4) * Math.PI * 2;
+      const swing = Math.sin(phase);
+      const squash = 1 + Math.cos(phase * 2) * 0.045;
 
       g.save();
-      // Ground shadow
-      g.fillStyle = "rgba(20, 14, 10, 0.28)";
+      // Soft ambient occlusion ground contact shadow
+      const shGrad = g.createRadialGradient(cx, S * 0.89, S * 0.03, cx, S * 0.89, S * 0.28);
+      shGrad.addColorStop(0, "rgba(22, 14, 10, 0.36)");
+      shGrad.addColorStop(1, "rgba(22, 14, 10, 0)");
+      g.fillStyle = shGrad;
       g.beginPath();
-      g.ellipse(cx, S * 0.89, S * 0.25, S * 0.09, 0, 0, Math.PI * 2);
+      g.ellipse(cx, S * 0.89, S * 0.28, S * 0.1, 0, 0, Math.PI * 2);
       g.fill();
 
-      // Little stubby feet
-      const footY = S * 0.83;
-      g.fillStyle = palette.dark;
-      g.strokeStyle = palette.outline;
-      g.lineWidth = isBig ? 3.5 : 2.2;
+      // Apply subtle running squash & stretch around feet
+      g.translate(cx, S * 0.86);
+      g.scale(1 / squash, squash);
+      g.translate(-cx, -S * 0.86);
+
+      // Little glossy toy feet
       for (const side of [-1, 1]) {
-        const fx = cx + side * S * 0.11;
-        const fy = footY + (side === -1 ? legSwing : -legSwing) * S * 0.04;
+        const fx = cx + side * S * 0.115;
+        const fy = S * 0.825 + side * swing * S * 0.04;
+        const fGrad = g.createRadialGradient(fx - S * 0.02, fy - S * 0.02, 1, fx, fy, S * 0.09);
+        fGrad.addColorStop(0, palette.mid);
+        fGrad.addColorStop(1, palette.deep);
+        g.fillStyle = fGrad;
         g.beginPath();
-        g.ellipse(fx, fy, S * 0.085, S * 0.065, 0, 0, Math.PI * 2);
+        g.ellipse(fx, fy, S * 0.088, S * 0.068, 0, 0, Math.PI * 2);
         g.fill();
+        g.strokeStyle = palette.rim;
+        g.lineWidth = isBig ? 2.2 : 1.4;
         g.stroke();
       }
 
-      // Chunky torso + rounded head
-      const bodyGrad = g.createRadialGradient(cx - S * 0.1, S * 0.34, S * 0.05, cx, S * 0.52, S * 0.38);
-      bodyGrad.addColorStop(0, palette.light);
-      bodyGrad.addColorStop(0.55, palette.mid);
-      bodyGrad.addColorStop(1, palette.dark);
+      // Little arms swinging with 3D spherical shading
+      for (const side of [-1, 1]) {
+        const ax = cx + side * S * 0.245;
+        const ay = S * 0.58 - side * swing * S * 0.04;
+        const aGrad = g.createRadialGradient(ax - S * 0.025, ay - S * 0.03, 1, ax, ay, S * 0.11);
+        aGrad.addColorStop(0, palette.light);
+        aGrad.addColorStop(0.55, palette.mid);
+        aGrad.addColorStop(1, palette.deep);
+        g.fillStyle = aGrad;
+        g.beginPath();
+        g.ellipse(ax, ay, S * 0.075, S * 0.105, side * (0.28 + swing * 0.14), 0, Math.PI * 2);
+        g.fill();
+        g.strokeStyle = palette.rim;
+        g.lineWidth = isBig ? 2.2 : 1.3;
+        g.stroke();
+      }
 
-      g.fillStyle = bodyGrad;
-      g.strokeStyle = palette.outline;
-      g.lineWidth = isBig ? 4.2 : 2.6;
+      // Glossy 3D pill torso & head (vinyl toy shader!)
+      const bGrad = g.createRadialGradient(cx - S * 0.11, S * 0.34, S * 0.04, cx + S * 0.03, S * 0.55, S * 0.42);
+      bGrad.addColorStop(0, palette.spec);
+      bGrad.addColorStop(0.24, palette.light);
+      bGrad.addColorStop(0.62, palette.mid);
+      bGrad.addColorStop(0.88, palette.deep);
+      bGrad.addColorStop(1, palette.bounce);
+
+      g.fillStyle = bGrad;
       g.beginPath();
-      g.roundRect(cx - S * 0.24, S * 0.24, S * 0.48, S * 0.56, S * 0.22);
+      g.roundRect(cx - S * 0.245, S * 0.23, S * 0.49, S * 0.575, S * 0.24);
       g.fill();
+      g.strokeStyle = palette.rim;
+      g.lineWidth = isBig ? 2.8 : 1.6;
       g.stroke();
 
-      // Little arms
-      for (const side of [-1, 1]) {
-        const ax = cx + side * S * 0.25;
-        const ay = S * 0.58 + (side === 1 ? legSwing : -legSwing) * S * 0.03;
-        g.fillStyle = palette.mid;
-        g.beginPath();
-        g.ellipse(ax, ay, S * 0.075, S * 0.095, side * 0.3, 0, Math.PI * 2);
-        g.fill();
-        g.stroke();
-      }
-
-      // Glossy forehead highlight
-      g.fillStyle = "rgba(255, 255, 255, 0.35)";
+      // Soft warm specular shine pill on upper-left brow
+      g.fillStyle = "rgba(255, 255, 255, 0.48)";
       g.beginPath();
-      g.ellipse(cx - S * 0.07, S * 0.33, S * 0.11, S * 0.055, -0.35, 0, Math.PI * 2);
+      g.ellipse(cx - S * 0.085, S * 0.315, S * 0.095, S * 0.045, -0.42, 0, Math.PI * 2);
       g.fill();
 
-      // Special accessories for Champions / Brutes
+      // Character-specific 3D accessories
       if (style === "pirate") {
-        // Green pirate coat trim
-        g.fillStyle = "#2b9348";
+        // Captain's green coat
+        const coat = g.createLinearGradient(cx - S * 0.22, S * 0.56, cx + S * 0.22, S * 0.78);
+        coat.addColorStop(0, "#40c057");
+        coat.addColorStop(0.6, "#2b8a3e");
+        coat.addColorStop(1, "#184e23");
+        g.fillStyle = coat;
         g.beginPath();
-        g.roundRect(cx - S * 0.22, S * 0.56, S * 0.44, S * 0.22, S * 0.08);
+        g.roundRect(cx - S * 0.23, S * 0.56, S * 0.46, S * 0.23, S * 0.09);
         g.fill();
+        g.strokeStyle = "#102e17";
+        g.lineWidth = 2;
         g.stroke();
-        // Gold belt buckle
+        // Gold belt & buckle
+        g.fillStyle = "#3b2313";
+        g.fillRect(cx - S * 0.22, S * 0.64, S * 0.44, S * 0.065);
         g.fillStyle = "#ffd43b";
-        g.fillRect(cx - S * 0.07, S * 0.63, S * 0.14, S * 0.09);
-        // Tricorn pirate hat
-        g.fillStyle = "#2b3248";
+        g.fillRect(cx - S * 0.07, S * 0.63, S * 0.14, S * 0.085);
+        // Sculpted tricorn pirate hat
+        const hat = g.createLinearGradient(cx, S * 0.06, cx, S * 0.31);
+        hat.addColorStop(0, "#495678");
+        hat.addColorStop(0.55, "#222a3e");
+        hat.addColorStop(1, "#111624");
+        g.fillStyle = hat;
         g.beginPath();
-        g.moveTo(cx - S * 0.35, S * 0.28);
-        g.quadraticCurveTo(cx, S * 0.02, cx + S * 0.35, S * 0.28);
-        g.quadraticCurveTo(cx, S * 0.34, cx - S * 0.35, S * 0.28);
+        g.moveTo(cx - S * 0.36, S * 0.29);
+        g.quadraticCurveTo(cx, S * 0.01, cx + S * 0.36, S * 0.29);
+        g.quadraticCurveTo(cx, S * 0.35, cx - S * 0.36, S * 0.29);
         g.fill();
+        g.strokeStyle = "#0b0f1a";
+        g.lineWidth = 2.4;
         g.stroke();
-        // Gold skull badge on hat
+        // Gold hat trim & skull emblem
         g.fillStyle = "#ffe066";
         g.beginPath();
         g.arc(cx, S * 0.2, S * 0.065, 0, Math.PI * 2);
         g.fill();
-        // Cutlass sword on right hand
-        g.strokeStyle = "#e6f4ff";
+        // Curved silver cutlass
+        g.strokeStyle = "#ffffff";
         g.lineWidth = 5;
+        g.lineCap = "round";
         g.beginPath();
-        g.moveTo(cx + S * 0.28, S * 0.56);
-        g.lineTo(cx + S * 0.44, S * 0.34);
+        g.moveTo(cx + S * 0.27, S * 0.56);
+        g.quadraticCurveTo(cx + S * 0.44, S * 0.45, cx + S * 0.42, S * 0.28);
+        g.stroke();
+        g.strokeStyle = "#ffd43b";
+        g.lineWidth = 4;
+        g.beginPath();
+        g.moveTo(cx + S * 0.23, S * 0.55);
+        g.lineTo(cx + S * 0.33, S * 0.59);
         g.stroke();
       } else if (style === "knight") {
-        // Golden crest helmet + glowing sword
+        // Golden helm crest
         g.fillStyle = "#ffd43b";
         g.beginPath();
-        g.moveTo(cx - S * 0.08, S * 0.25);
-        g.lineTo(cx, S * 0.06);
-        g.lineTo(cx + S * 0.08, S * 0.25);
+        g.moveTo(cx - S * 0.09, S * 0.25);
+        g.lineTo(cx, S * 0.04);
+        g.lineTo(cx + S * 0.09, S * 0.25);
         g.closePath();
         g.fill();
+        g.strokeStyle = "#8a5200";
+        g.lineWidth = 2;
         g.stroke();
-        // Golden shoulder pauldrons
-        g.fillStyle = "#ffbe0b";
-        g.beginPath();
-        g.arc(cx - S * 0.23, S * 0.52, S * 0.095, 0, Math.PI * 2);
-        g.arc(cx + S * 0.23, S * 0.52, S * 0.095, 0, Math.PI * 2);
-        g.fill();
-        g.stroke();
-        // Cyan energy blade
-        g.strokeStyle = "#66f0ff";
+        // Metallic gold pauldrons
+        for (const side of [-1, 1]) {
+          const pg = g.createRadialGradient(cx + side * S * 0.22 - 4, S * 0.49 - 4, 2, cx + side * S * 0.22, S * 0.51, S * 0.11);
+          pg.addColorStop(0, "#fff3a1");
+          pg.addColorStop(0.5, "#ffbe0b");
+          pg.addColorStop(1, "#a65e00");
+          g.fillStyle = pg;
+          g.beginPath();
+          g.arc(cx + side * S * 0.23, S * 0.51, S * 0.098, 0, Math.PI * 2);
+          g.fill();
+        }
+        // Radiant cyan energy sword
+        g.shadowColor = "#46e0ff";
+        g.shadowBlur = 10;
+        g.strokeStyle = "#d4fbff";
         g.lineWidth = 5.5;
+        g.lineCap = "round";
         g.beginPath();
-        g.moveTo(cx + S * 0.28, S * 0.56);
-        g.lineTo(cx + S * 0.44, S * 0.24);
+        g.moveTo(cx + S * 0.27, S * 0.56);
+        g.lineTo(cx + S * 0.44, S * 0.22);
         g.stroke();
-      } else if (style === "giant_blue") {
-        // Golden headband + shoulder trim
-        g.fillStyle = "#ffd43b";
-        g.fillRect(cx - S * 0.23, S * 0.31, S * 0.46, S * 0.065);
-        g.strokeRect(cx - S * 0.23, S * 0.31, S * 0.46, S * 0.065);
+        g.shadowBlur = 0;
+      } else if (style === "giant_blue" || style === "vet") {
+        // Golden champion headband
+        const hb = g.createLinearGradient(cx - S * 0.23, S * 0.31, cx + S * 0.23, S * 0.36);
+        hb.addColorStop(0, "#fff099");
+        hb.addColorStop(0.5, "#ffd43b");
+        hb.addColorStop(1, "#c97a00");
+        g.fillStyle = hb;
+        g.beginPath();
+        g.roundRect(cx - S * 0.24, S * 0.31, S * 0.48, S * 0.068, 4);
+        g.fill();
       } else if (style === "red_brute") {
-        // Dark horned helmet
-        g.fillStyle = "#4d0b14";
+        // Dark iron helmet & ivory horns
+        g.fillStyle = "#3b0a12";
         g.beginPath();
-        g.arc(cx, S * 0.33, S * 0.22, Math.PI, 0);
+        g.arc(cx, S * 0.34, S * 0.23, Math.PI, 0);
         g.fill();
-        g.stroke();
-        g.fillStyle = "#ffe8b6";
-        g.beginPath();
-        g.moveTo(cx - S * 0.21, S * 0.3);
-        g.lineTo(cx - S * 0.32, S * 0.14);
-        g.lineTo(cx - S * 0.12, S * 0.24);
-        g.closePath();
-        g.fill();
-        g.beginPath();
-        g.moveTo(cx + S * 0.21, S * 0.3);
-        g.lineTo(cx + S * 0.32, S * 0.14);
-        g.lineTo(cx + S * 0.12, S * 0.24);
-        g.closePath();
-        g.fill();
+        g.fillStyle = "#fff1cc";
+        for (const side of [-1, 1]) {
+          g.beginPath();
+          g.moveTo(cx + side * S * 0.21, S * 0.3);
+          g.lineTo(cx + side * S * 0.34, S * 0.12);
+          g.lineTo(cx + side * S * 0.11, S * 0.24);
+          g.closePath();
+          g.fill();
+        }
       }
 
-      // Expressive white cartoon eyes
-      const eyeY = S * 0.46;
-      const eyeR = isBig ? S * 0.065 : S * 0.072;
+      // Expressive glossy cartoon eyes with catchlights
+      const eyeY = S * 0.465;
+      const eyeR = isBig ? S * 0.068 : S * 0.074;
       for (const side of [-1, 1]) {
+        const ex = cx + side * S * 0.094;
         g.fillStyle = "#ffffff";
         g.beginPath();
-        g.arc(cx + side * S * 0.095, eyeY, eyeR, 0, Math.PI * 2);
+        g.arc(ex, eyeY, eyeR, 0, Math.PI * 2);
         g.fill();
-        g.fillStyle = "#10182b";
+        g.fillStyle = "#0e1729";
         g.beginPath();
-        g.arc(cx + side * S * 0.095, eyeY + S * 0.01, eyeR * 0.48, 0, Math.PI * 2);
+        g.arc(ex, eyeY + S * 0.01, eyeR * 0.5, 0, Math.PI * 2);
+        g.fill();
+        g.fillStyle = "#ffffff";
+        g.beginPath();
+        g.arc(ex - eyeR * 0.22, eyeY - eyeR * 0.18, eyeR * 0.22, 0, Math.PI * 2);
         g.fill();
       }
 
-      // Determined brows for red or big mobs
       if (palette.angry) {
-        g.strokeStyle = palette.outline;
-        g.lineWidth = isBig ? 3.5 : 2.2;
+        g.strokeStyle = palette.rim;
+        g.lineWidth = isBig ? 3.2 : 2.1;
+        g.lineCap = "round";
         g.beginPath();
         g.moveTo(cx - S * 0.16, eyeY - S * 0.09);
         g.lineTo(cx - S * 0.04, eyeY - S * 0.04);
@@ -1421,13 +1541,13 @@
     }
 
     const SPRITES = {
-      blue: [0, 1].map((f) => createMobSprite({ light: "#7bd7ff", mid: "#2297ff", dark: "#0a57c2", outline: "#082452" }, f, false)),
-      blueVet: [0, 1].map((f) => createMobSprite({ light: "#b0f2ff", mid: "#19b5ff", dark: "#0854b8", outline: "#09214a" }, f, false, "giant_blue")),
-      blueGiant: [0, 1].map((f) => createMobSprite({ light: "#8ae0ff", mid: "#1e93ff", dark: "#094fb5", outline: "#081f47" }, f, true, "giant_blue")),
-      pirate: [0, 1].map((f) => createMobSprite({ light: "#f0f4ff", mid: "#d7e2f2", dark: "#8c9eb8", outline: "#141d2e" }, f, true, "pirate")),
-      knight: [0, 1].map((f) => createMobSprite({ light: "#93e5ff", mid: "#2884ff", dark: "#123f9e", outline: "#0a1c47" }, f, true, "knight")),
-      red: [0, 1].map((f) => createMobSprite({ light: "#ff7a82", mid: "#ef2332", dark: "#a80716", outline: "#4d040c", angry: true }, f, false)),
-      redBrute: [0, 1].map((f) => createMobSprite({ light: "#ff6b6b", mid: "#d61829", dark: "#800511", outline: "#380308", angry: true }, f, true, "red_brute")),
+      blue: [0, 1, 2, 3].map((f) => createToyMobSprite({ spec: "#d9f6ff", light: "#64d0ff", mid: "#1c95ff", deep: "#0a4fb8", bounce: "#1b74d6", rim: "#07285e" }, f, false)),
+      blueVet: [0, 1, 2, 3].map((f) => createToyMobSprite({ spec: "#e8fcff", light: "#7be5ff", mid: "#13b5ff", deep: "#0857bd", bounce: "#29a0e6", rim: "#092b63" }, f, false, "vet")),
+      blueGiant: [0, 1, 2, 3].map((f) => createToyMobSprite({ spec: "#d9f6ff", light: "#70d4ff", mid: "#1b90ff", deep: "#0848ab", bounce: "#2378d6", rim: "#072252" }, f, true, "giant_blue")),
+      pirate: [0, 1, 2, 3].map((f) => createToyMobSprite({ spec: "#ffffff", light: "#f1f5fc", mid: "#cfdbee", deep: "#7e91ad", bounce: "#9eb2cc", rim: "#1a2438" }, f, true, "pirate")),
+      knight: [0, 1, 2, 3].map((f) => createToyMobSprite({ spec: "#e0f9ff", light: "#87e0ff", mid: "#2682ff", deep: "#103a96", bounce: "#2764cc", rim: "#0b1f52" }, f, true, "knight")),
+      red: [0, 1, 2, 3].map((f) => createToyMobSprite({ spec: "#ffc4c8", light: "#ff6974", mid: "#ef1d2f", deep: "#990715", bounce: "#c92030", rim: "#4d040c", angry: true }, f, false)),
+      redBrute: [0, 1, 2, 3].map((f) => createToyMobSprite({ spec: "#ffb8bd", light: "#ff5c66", mid: "#d41425", deep: "#750410", bounce: "#a81826", rim: "#380308", angry: true }, f, true, "red_brute")),
     };
 
     // =========================================================================
@@ -1441,10 +1561,25 @@
     const gridNext = new Int32Array(MAX_MOBS);
 
     function cellIndex(x, z) {
-      const col = Math.max(0, Math.min(GRID_COLS - 1, Math.floor((x + 3.2) / 6.4 * GRID_COLS)));
+      const col = Math.max(0, Math.min(GRID_COLS - 1, Math.floor((x + 3.4) / 6.8 * GRID_COLS)));
       const row = Math.max(0, Math.min(GRID_ROWS - 1, Math.floor((z + 1.0) / 26.0 * GRID_ROWS)));
       return row * GRID_COLS + col;
     }
+
+    // =========================================================================
+    // DESERT DIORAMA PROPS (ROCKS & CACTI ON LEFT/RIGHT DUNES)
+    // =========================================================================
+    const DESERT_PROPS = [
+      { kind: "rock", x: -6.8, z: 4.5, s: 1.05 },
+      { kind: "cactus", x: -5.4, z: 9.2, s: 0.95 },
+      { kind: "rock", x: -8.6, z: 13.8, s: 1.45 },
+      { kind: "cactus", x: -6.5, z: 18.0, s: 1.15 },
+      { kind: "rock", x: -10.2, z: 24.5, s: 1.75 },
+      { kind: "cactus", x: 5.8, z: 5.5, s: 0.9 },
+      { kind: "rock", x: 7.4, z: 10.6, s: 1.2 },
+      { kind: "cactus", x: 6.4, z: 16.4, s: 1.05 },
+      { kind: "rock", x: 8.8, z: 22.8, s: 1.5 },
+    ];
 
     // =========================================================================
     // GAME STATE
@@ -1452,6 +1587,8 @@
     const canvas = document.getElementById("game-canvas");
     const ctx = canvas.getContext("2d");
     const cam = new Camera3D();
+    const sandPattern = createGrainPattern(ctx, 96, 0.06, true);
+    const roadPattern = createGrainPattern(ctx, 64, 0.045, false);
 
     const ui = {
       stageNum: document.getElementById("stage-num-label"),
@@ -1495,42 +1632,45 @@
     const TIER_NAMES = ["SINGLE", "TWIN BARREL", "TRIPLE CANNON", "QUAD GATLING"];
 
     let state = {
-      mode: "title", // title | playing | victory | defeat
+      mode: "title",
       stageIdx: Math.min(save.selectedStage, STAGES.length - 1),
       time: 0,
+      hitStop: 0,
       autoFire: true,
       pointerDown: false,
-      keys: { left: false, right: false },
+      dragActive: false,
+      dragAnchorRailX: 0,
+      dragCannonStartX: 0,
+      pointerDownTime: 0,
+      keys: { left: false, right: false, shift: false, up: false },
       hasMoved: false,
       cannon: {
-        x: -1.85,
-        targetX: -1.85,
-        z: 0.25,
+        x: -2.0,
+        vx: 0,
+        targetX: -2.0,
+        z: 0.35,
         tier: 1,
         xp: 0,
+        tilt: 0,
+        wheelAngle: 0,
         recoil: 0,
+        barrelPhase: 0,
         fireAccum: 0,
         champCharge: 0,
         muzzleFlash: 0,
+        overdrive: false,
       },
       defense: 100,
       defenseFlash: 0,
-      boss: {
-        x: 0.4,
-        z: 25.0,
-        hp: 500,
-        maxHp: 500,
-        hitFlash: 0,
-        bob: 0,
-      },
+      boss: { x: 0.45, z: 24.4, hp: 500, maxHp: 500, hitFlash: 0, bob: 0 },
       mobs: [],
       bolts: [],
       crates: [],
       gates: [],
       pods: [],
       particles: [],
+      shockwaves: [],
       popups: [],
-      nextGateId: 1,
       waveAccum: 0,
       burstTimer: 2.2,
       shakeMag: 0,
@@ -1542,12 +1682,12 @@
 
     function buildDeckCrowd() {
       const crowd = [];
-      for (let i = 0; i < 210; i++) {
+      for (let i = 0; i < 230; i++) {
         crowd.push({
-          x: -2.65 + Math.random() * 5.3,
-          z: 22.4 + Math.random() * 14.5,
+          x: -2.9 + Math.random() * 5.8,
+          z: 22.3 + Math.random() * 14.5,
           phase: Math.random() * Math.PI * 2,
-          speed: 0.7 + Math.random() * 0.55,
+          speed: 0.72 + Math.random() * 0.55,
         });
       }
       return crowd;
@@ -1602,35 +1742,42 @@
       state.stageIdx = idx;
       state.mode = nextMode;
       state.time = 0;
+      state.hitStop = 0;
       state.defense = 100;
       state.defenseFlash = 0;
       state.mobs = [];
       state.bolts = [];
       state.particles = [];
+      state.shockwaves = [];
       state.popups = [];
       state.redsPopped = 0;
       state.peakBlue = 0;
       state.stageCoins = 0;
       state.waveAccum = 0;
-      state.burstTimer = 1.6;
+      state.burstTimer = 2.4;
       state.shakeMag = 0;
       state.deckCrowd = buildDeckCrowd();
 
       state.cannon = {
-        x: -1.85,
-        targetX: -1.85,
-        z: 0.25,
+        x: -2.0,
+        vx: 0,
+        targetX: -2.0,
+        z: 0.35,
         tier: 1,
         xp: 0,
+        tilt: 0,
+        wheelAngle: 0,
         recoil: 0,
+        barrelPhase: 0,
         fireAccum: 0,
         champCharge: 0,
         muzzleFlash: 0,
+        overdrive: false,
       };
 
       state.boss = {
         x: 0.45,
-        z: 24.4,
+        z: 24.2,
         hp: cfg.bossHp,
         maxHp: cfg.bossHp,
         hitFlash: 0,
@@ -1660,6 +1807,7 @@
         moveAmp: g.moveAmp,
         moveSpeed: g.moveSpeed,
         pulse: 0,
+        ripple: 0,
       }));
 
       state.pods = cfg.pods.map((p, i) => ({
@@ -1674,11 +1822,11 @@
         broken: false,
       }));
 
-      // Seed an opening red swarm marching down the center lane just like the screenshot!
+      // Seed opening red swarm on the middle bridge
       for (let i = 0; i < 36; i++) {
         const row = Math.floor(i / 6);
         const col = i % 6;
-        spawnMob("red", -0.78 + col * 0.31 + (Math.random() - 0.5) * 0.08, 12.6 + row * 1.35 + Math.random() * 0.4, "normal");
+        spawnMob("red", -0.8 + col * 0.32 + (Math.random() - 0.5) * 0.08, 12.6 + row * 1.35 + Math.random() * 0.4, "normal", 0, 0);
       }
 
       ui.stageNum.textContent = `STAGE ${idx + 1}`;
@@ -1687,9 +1835,9 @@
     }
 
     // =========================================================================
-    // ENTITY SPAWNING & PARTICLES
+    // ENTITY SPAWNING, SHOCKWAVES & VOLUMETRIC PARTICLES
     // =========================================================================
-    function spawnMob(team, x, z, kind = "normal", passedMask = 0) {
+    function spawnMob(team, x, z, kind = "normal", passedMask = 0, startY = 0) {
       let blueCount = 0;
       let redCount = 0;
       for (let i = 0; i < state.mobs.length; i++) {
@@ -1699,12 +1847,11 @@
 
       const powerScale = 1 + (save.powerLvl - 1) * 0.24;
 
-      // Smart crowd compression: if visual cap reached, fold strength into existing mobs!
       if (team === "blue" && kind === "normal" && blueCount >= 440) {
         const pick = state.mobs[Math.floor(Math.random() * state.mobs.length)];
         if (pick && pick.team === "blue") {
-          pick.hp += 1.2 * powerScale;
-          pick.dmg += 0.9 * powerScale;
+          pick.hp += 1.25 * powerScale;
+          pick.dmg += 0.95 * powerScale;
           pick.veteran = true;
         }
         return null;
@@ -1714,44 +1861,46 @@
       }
 
       const isBlue = team === "blue";
-      let hp = isBlue ? 1.25 * powerScale : 1.0 + state.stageIdx * 0.12;
-      let dmg = isBlue ? 1.25 * powerScale : 0.95 + state.stageIdx * 0.1;
-      let speed = isBlue ? 4.75 + Math.random() * 0.45 : -(1.42 + Math.random() * 0.24 + state.stageIdx * 0.1);
-      let radius = 0.2;
+      let hp = isBlue ? 1.28 * powerScale : 1.0 + state.stageIdx * 0.12;
+      let dmg = isBlue ? 1.28 * powerScale : 0.95 + state.stageIdx * 0.1;
+      let speed = isBlue ? 4.85 + Math.random() * 0.45 : -(1.42 + Math.random() * 0.24 + state.stageIdx * 0.1);
+      let radius = 0.21;
       let scale = 1.0;
 
       if (kind === "giant_blue") {
-        hp = 26 * powerScale;
-        dmg = 8.5 * powerScale;
-        speed = 3.9;
-        radius = 0.44;
-        scale = 1.85;
+        hp = 28 * powerScale;
+        dmg = 9 * powerScale;
+        speed = 4.0;
+        radius = 0.45;
+        scale = 1.9;
       } else if (kind === "pirate") {
-        hp = 48 * powerScale;
-        dmg = 12 * powerScale;
-        speed = 4.25;
+        hp = 52 * powerScale;
+        dmg = 12.5 * powerScale;
+        speed = 4.35;
         radius = 0.5;
-        scale = 2.05;
+        scale = 2.1;
       } else if (kind === "knight") {
-        hp = 68 * powerScale;
-        dmg = 15 * powerScale;
-        speed = 4.1;
+        hp = 72 * powerScale;
+        dmg = 15.5 * powerScale;
+        speed = 4.15;
         radius = 0.52;
-        scale = 2.15;
+        scale = 2.2;
       } else if (kind === "red_brute") {
         hp = 9.5 + state.stageIdx * 2.5;
         dmg = 3.2;
-        speed = -(1.7 + state.stageIdx * 0.06);
+        speed = -(1.55 + state.stageIdx * 0.06);
         radius = 0.36;
-        scale = 1.55;
+        scale = 1.6;
       }
 
       const mob = {
         team,
         kind,
-        x: Math.max(-2.85, Math.min(2.85, x)),
+        x: Math.max(-3.05, Math.min(3.05, x)),
+        y: startY,
+        vy: startY > 0.1 ? 1.6 + Math.random() * 1.1 : 0,
         z,
-        vx: (Math.random() - 0.5) * 0.4,
+        vx: (Math.random() - 0.5) * 0.45,
         hp,
         maxHp: hp,
         dmg,
@@ -1759,7 +1908,8 @@
         radius,
         scale,
         passedMask,
-        animOffset: Math.random() * 10,
+        gateHits: 0,
+        animOffset: Math.random() * 12,
         veteran: false,
         hitFlash: 0,
       };
@@ -1767,56 +1917,56 @@
       return mob;
     }
 
-    function addDustBurst(x, y, z, count, color = "#9c7c57", spread = 1.2) {
+    function addShockwave(x, z, maxR, color, lw = 4) {
+      state.shockwaves.push({ x, z, r: 0.2, maxR, color, lw, life: 0.42, maxLife: 0.42 });
+    }
+
+    function addDustBurst(x, y, z, count, spread = 1.2) {
+      const tones = ["#d9be98", "#b8956a", "#8f6c47", "#ebd5b5"];
       for (let i = 0; i < count; i++) {
-        if (state.particles.length > 340) break;
+        if (state.particles.length > 380) break;
         const a = Math.random() * Math.PI * 2;
-        const sp = 0.7 + Math.random() * 2.4 * spread;
+        const sp = 0.7 + Math.random() * 2.6 * spread;
         state.particles.push({
-          x: x + (Math.random() - 0.5) * 0.4,
-          y: y + Math.random() * 0.4,
+          x: x + (Math.random() - 0.5) * 0.45,
+          y: y + Math.random() * 0.42,
           z: z + (Math.random() - 0.5) * 0.35,
           vx: Math.cos(a) * sp,
-          vy: 1.2 + Math.random() * 2.8,
+          vy: 1.4 + Math.random() * 3.0,
           vz: Math.sin(a) * sp * 0.7,
-          r: 0.18 + Math.random() * 0.28,
-          life: 0.35 + Math.random() * 0.38,
-          maxLife: 0.73,
-          color,
+          r: 0.22 + Math.random() * 0.32,
+          life: 0.4 + Math.random() * 0.42,
+          maxLife: 0.82,
+          color: tones[i % tones.length],
           kind: "puff",
         });
       }
     }
 
-    function addSparkBurst(x, y, z, count, color) {
+    function addSparkBurst(x, y, z, count, color, kind = "shard") {
       for (let i = 0; i < count; i++) {
-        if (state.particles.length > 340) break;
+        if (state.particles.length > 380) break;
         const a = Math.random() * Math.PI * 2;
-        const sp = 1.4 + Math.random() * 3.8;
+        const sp = 1.5 + Math.random() * 4.2;
         state.particles.push({
           x, y, z,
           vx: Math.cos(a) * sp,
-          vy: 2.2 + Math.random() * 3.6,
+          vy: 2.3 + Math.random() * 3.9,
           vz: Math.sin(a) * sp,
-          r: 0.08 + Math.random() * 0.12,
-          life: 0.32 + Math.random() * 0.35,
-          maxLife: 0.67,
+          r: 0.08 + Math.random() * 0.14,
+          rot: Math.random() * Math.PI * 2,
+          vrot: (Math.random() - 0.5) * 14,
+          life: 0.34 + Math.random() * 0.38,
+          maxLife: 0.72,
           color,
-          kind: "shard",
+          kind,
         });
       }
     }
 
     function addPopup(x, y, z, text, color = "#ffe44d", size = 1.0) {
-      if (state.popups.length > 32) state.popups.shift();
-      state.popups.push({
-        x, y, z,
-        text,
-        color,
-        size,
-        life: 0.9,
-        maxLife: 0.9,
-      });
+      if (state.popups.length > 34) state.popups.shift();
+      state.popups.push({ x, y, z, text, color, size, life: 0.92, maxLife: 0.92 });
     }
 
     function addShake(amount) {
@@ -1834,49 +1984,61 @@
       else if (state.cannon.xp >= 2) state.cannon.tier = 2;
 
       if (state.cannon.tier > oldTier) {
-        addShake(9);
-        addSparkBurst(state.cannon.x, 0.8, state.cannon.z, 22, "#ffe44d");
-        addPopup(state.cannon.x, 1.5, state.cannon.z + 0.5, `TIER ${state.cannon.tier}!`, "#66e0ff", 1.35);
+        addShake(9.5);
+        cam.zoomPunch = 1.0;
+        state.hitStop = 0.04;
+        addShockwave(state.cannon.x, state.cannon.z + 0.3, 2.3, "#66e0ff", 5);
+        addSparkBurst(state.cannon.x, 0.8, state.cannon.z, 26, "#ffe44d");
+        addPopup(state.cannon.x, 1.6, state.cannon.z + 0.5, `TIER ${state.cannon.tier}!`, "#66e0ff", 1.4);
         sfx.podShatter();
       } else {
-        addPopup(x, 1.2, z, `+${amount}`, "#ffe44d", 1.05);
+        addPopup(x, 1.3, z, `+${amount}`, "#ffe44d", 1.08);
       }
     }
 
-    function fireCannonVolley() {
+    function fireCannonVolley(overdrive) {
       const c = state.cannon;
       const barrels = c.tier;
-      const spread = barrels === 1 ? [0] : barrels === 2 ? [-0.22, 0.22] : barrels === 3 ? [-0.32, 0, 0.32] : [-0.42, -0.14, 0.14, 0.42];
-      c.recoil = 1.0;
-      c.muzzleFlash = 1.0;
+      const spread =
+        barrels === 1 ? [0] :
+        barrels === 2 ? [-0.24, 0.24] :
+        barrels === 3 ? [-0.35, 0, 0.35] :
+        [-0.44, -0.15, 0.15, 0.44];
+      c.recoil = overdrive ? 1.25 : 1.0;
+      c.muzzleFlash = overdrive ? 1.35 : 1.0;
+      c.barrelPhase = (c.barrelPhase + 1) % barrels;
 
       for (const off of spread) {
         const sx = c.x + off;
-        spawnMob("blue", sx, c.z + 0.95, "normal", 0);
-        // Also fire a snappy energy bolt for immediate tactile impact against +1 crates & pods!
+        const m = spawnMob("blue", sx, c.z + 0.95, "normal", 0, 0.35);
+        if (m) m.vy = 1.2;
         state.bolts.push({
           x: sx,
-          z: c.z + 0.9,
-          vz: 18.5,
-          dmg: 0.85 * (1 + (save.powerLvl - 1) * 0.2),
-          life: 1.1,
+          z: c.z + 0.95,
+          vz: overdrive ? 22.0 : 19.2,
+          dmg: (overdrive ? 1.02 : 0.85) * (1 + (save.powerLvl - 1) * 0.2),
+          overdrive,
+          life: 1.05,
         });
       }
 
-      const chargeGain = (2.1 + save.champLvl * 0.55) * (0.7 + barrels * 0.22);
+      const chargeGain = (2.15 + save.champLvl * 0.55) * (0.72 + barrels * 0.22) * (overdrive ? 1.15 : 1.0);
       c.champCharge = Math.min(100, c.champCharge + chargeGain);
-      sfx.shot(c.tier);
+      sfx.shot(c.tier, overdrive);
     }
 
     function launchGiantChampion() {
       if (state.mode !== "playing" || state.cannon.champCharge < 100) return false;
       state.cannon.champCharge = 0;
-      state.cannon.recoil = 1.6;
-      state.cannon.muzzleFlash = 1.6;
-      spawnMob("blue", state.cannon.x, state.cannon.z + 1.1, "giant_blue", 0);
-      addSparkBurst(state.cannon.x, 0.8, state.cannon.z + 0.9, 18, "#46c0ff");
-      addPopup(state.cannon.x, 1.5, state.cannon.z + 1.0, "GIANT!", "#66e0ff", 1.3);
-      addShake(6);
+      state.cannon.recoil = 1.8;
+      state.cannon.muzzleFlash = 1.8;
+      cam.zoomPunch = 0.85;
+      const g = spawnMob("blue", state.cannon.x, state.cannon.z + 1.1, "giant_blue", 0, 0.45);
+      if (g) g.vy = 2.4;
+      addShockwave(state.cannon.x, state.cannon.z + 0.9, 2.2, "#ffe44d", 5);
+      addSparkBurst(state.cannon.x, 0.9, state.cannon.z + 0.9, 22, "#46c0ff");
+      addPopup(state.cannon.x, 1.6, state.cannon.z + 1.0, "GIANT!", "#66e0ff", 1.35);
+      addShake(7);
       sfx.championLaunch();
       return true;
     }
@@ -1887,45 +2049,59 @@
     function update(dt) {
       state.time += dt;
 
-      // Animate upper deck crowd even on title screen for living background!
+      // Micro hit-stop freeze for crunchy impact feedback
+      if (state.hitStop > 0) {
+        state.hitStop -= dt;
+        return;
+      }
+
+      // Animate upper deck crowd
       for (let i = 0; i < state.deckCrowd.length; i++) {
         const d = state.deckCrowd[i];
         d.z -= d.speed * dt;
-        if (d.z < 22.1) {
+        if (d.z < 22.0) {
           d.z = 36.2 + Math.random() * 1.2;
-          d.x = -2.65 + Math.random() * 5.3;
+          d.x = -2.9 + Math.random() * 5.8;
         }
       }
 
-      // Update particles & popups in all modes
+      // Update particles, shockwaves & popups
       for (let i = state.particles.length - 1; i >= 0; i--) {
         const p = state.particles[i];
         p.life -= dt;
-        if (p.life <= 0) {
-          state.particles.splice(i, 1);
-          continue;
-        }
+        if (p.life <= 0) { state.particles.splice(i, 1); continue; }
         p.x += p.vx * dt;
         p.y += p.vy * dt;
         p.z += p.vz * dt;
-        if (p.kind === "shard") p.vy -= 10.5 * dt;
-        else {
-          p.vy *= 0.94;
-          p.vx *= 0.94;
-          p.r += dt * 0.25;
+        if (p.rot !== undefined) p.rot += p.vrot * dt;
+        if (p.kind === "shard" || p.kind === "glass") {
+          p.vy -= 11.2 * dt;
+        } else {
+          p.vy *= 0.93;
+          p.vx *= 0.93;
+          p.r += dt * 0.28;
         }
         if (p.y < 0.05) { p.y = 0.05; p.vy *= -0.35; }
+      }
+
+      for (let i = state.shockwaves.length - 1; i >= 0; i--) {
+        const sw = state.shockwaves[i];
+        sw.life -= dt;
+        if (sw.life <= 0) { state.shockwaves.splice(i, 1); continue; }
+        const t = 1 - sw.life / sw.maxLife;
+        sw.r = 0.2 + (sw.maxR - 0.2) * (1 - Math.pow(1 - t, 3));
       }
 
       for (let i = state.popups.length - 1; i >= 0; i--) {
         const pop = state.popups[i];
         pop.life -= dt;
-        pop.y += dt * 1.8;
+        pop.y += dt * 1.9;
         if (pop.life <= 0) state.popups.splice(i, 1);
       }
 
+      // Camera shake, sway & zoom punch decay
       if (state.shakeMag > 0.05) {
-        state.shakeMag *= Math.pow(0.001, dt);
+        state.shakeMag *= Math.pow(0.0008, dt);
         cam.shakeX = (Math.random() - 0.5) * state.shakeMag * 2;
         cam.shakeY = (Math.random() - 0.5) * state.shakeMag * 2;
       } else {
@@ -1933,53 +2109,75 @@
         cam.shakeX = 0;
         cam.shakeY = 0;
       }
+      cam.zoomPunch = Math.max(0, cam.zoomPunch - dt * 3.8);
+      cam.swayX += (state.cannon.x - cam.swayX) * Math.min(1, dt * 4.5);
+      cam.applyDynamic();
 
       if (state.mode !== "playing") {
-        // Gentle idle bob on title screen
         state.boss.bob = Math.sin(state.time * 3.2) * 0.14;
         return;
       }
 
       const cfg = STAGES[state.stageIdx];
 
-      // 1. Cannon movement (pointer drag + keyboard)
-      const keySpeed = 5.4;
+      // 1. Silky Spring-Damped Cannon Steering + Wheel Spin + Lean Tilt
+      const keySpeed = state.keys.shift ? 3.2 : 6.6;
       if (state.keys.left) {
-        state.cannon.targetX = Math.max(-2.72, state.cannon.targetX - keySpeed * dt);
+        state.cannon.targetX = Math.max(-2.82, state.cannon.targetX - keySpeed * dt);
         state.hasMoved = true;
       }
       if (state.keys.right) {
-        state.cannon.targetX = Math.min(2.72, state.cannon.targetX + keySpeed * dt);
+        state.cannon.targetX = Math.min(2.82, state.cannon.targetX + keySpeed * dt);
         state.hasMoved = true;
       }
-      state.cannon.x += (state.cannon.targetX - state.cannon.x) * Math.min(1, dt * 18);
-      state.cannon.recoil = Math.max(0, state.cannon.recoil - dt * 7.5);
-      state.cannon.muzzleFlash = Math.max(0, state.cannon.muzzleFlash - dt * 12);
+
+      // Critically damped spring for ultra-responsive zero-overshoot steering
+      const stiffness = 260;
+      const damping = 28;
+      const dxC = state.cannon.targetX - state.cannon.x;
+      const accX = dxC * stiffness - state.cannon.vx * damping;
+      state.cannon.vx += accX * dt;
+      state.cannon.x += state.cannon.vx * dt;
+      state.cannon.x = Math.max(-2.85, Math.min(2.85, state.cannon.x));
+
+      // Tilt chassis subtly into turn & rotate wheels proportionally to travel
+      const targetTilt = Math.max(-0.22, Math.min(0.22, state.cannon.vx * 0.028));
+      state.cannon.tilt += (targetTilt - state.cannon.tilt) * Math.min(1, dt * 16);
+      state.cannon.wheelAngle += state.cannon.vx * dt * 4.5;
+
+      // Subtle tire dust puff on sharp strafe
+      if (Math.abs(state.cannon.vx) > 4.6 && Math.random() < dt * 20) {
+        addDustBurst(state.cannon.x - Math.sign(state.cannon.vx) * 0.45, 0.08, state.cannon.z - 0.15, 1, 0.3);
+      }
+
+      state.cannon.recoil = Math.max(0, state.cannon.recoil - dt * 8.2);
+      state.cannon.muzzleFlash = Math.max(0, state.cannon.muzzleFlash - dt * 13);
       state.defenseFlash = Math.max(0, state.defenseFlash - dt * 3.5);
       state.boss.hitFlash = Math.max(0, state.boss.hitFlash - dt * 6);
-      state.boss.bob = Math.sin(state.time * 4.5) * 0.16;
+      state.boss.bob = Math.sin(state.time * 4.6) * 0.16;
 
       if (state.hasMoved) ui.dragHint.classList.add("hidden");
 
-      // 2. Cannon firing
-      const isFiring = state.autoFire || state.pointerDown || state.keys.left || state.keys.right;
+      // 2. Cannon Firing + Overdrive Boost (holding click in AUTO mode or pressing W/Up boosts rate +22%!)
+      const overdrive = (state.autoFire && state.pointerDown) || state.keys.up;
+      state.cannon.overdrive = overdrive;
+      const isFiring = state.autoFire || state.pointerDown || state.keys.left || state.keys.right || state.keys.up;
       if (isFiring) {
-        const fireRate = (3.45 + (save.rateLvl - 1) * 0.48) * (1 + (state.cannon.tier - 1) * 0.16);
+        const odMult = overdrive ? 1.22 : 1.0;
+        const fireRate = (3.5 + (save.rateLvl - 1) * 0.48) * (1 + (state.cannon.tier - 1) * 0.16) * odMult;
         state.cannon.fireAccum += dt * fireRate;
         while (state.cannon.fireAccum >= 1) {
           state.cannon.fireAccum -= 1;
-          fireCannonVolley();
+          fireCannonVolley(overdrive);
         }
       }
 
-      // 3. Sliding gates update
+      // 3. Sliding gates & crate/pod timers
       for (const g of state.gates) {
-        if (g.moveAmp > 0) {
-          g.x = g.baseX + Math.sin(state.time * g.moveSpeed) * g.moveAmp;
-        }
-        g.pulse = Math.max(0, g.pulse - dt * 5);
+        if (g.moveAmp > 0) g.x = g.baseX + Math.sin(state.time * g.moveSpeed) * g.moveAmp;
+        g.pulse = Math.max(0, g.pulse - dt * 5.2);
+        g.ripple = Math.max(0, g.ripple - dt * 2.8);
       }
-
       for (const c of state.crates) {
         c.hitFlash = Math.max(0, c.hitFlash - dt * 7);
         c.wobble = Math.max(0, c.wobble - dt * 8);
@@ -1988,13 +2186,13 @@
         p.hitFlash = Math.max(0, p.hitFlash - dt * 7);
       }
 
-      // 4. Enemy red wave spawner (pouring down from the ×100 deck!)
+      // 4. Enemy red wave spawner (leaping dramatically off the ×100 elevated bridge ledge!)
       state.waveAccum += dt * cfg.waveRate;
       while (state.waveAccum >= 1) {
         state.waveAccum -= 1;
-        const laneX = -0.9 + Math.random() * 1.8;
+        const laneX = -1.0 + Math.random() * 2.0;
         const isBrute = Math.random() < cfg.bruteChance;
-        spawnMob("red", laneX, 21.8 + Math.random() * 0.7, isBrute ? "red_brute" : "normal");
+        spawnMob("red", laneX, 21.8 + Math.random() * 0.4, isBrute ? "red_brute" : "normal", 0, 1.45);
       }
 
       state.burstTimer -= dt;
@@ -2002,24 +2200,23 @@
         state.burstTimer = cfg.burstInterval;
         const burstCenter = (Math.random() - 0.5) * 1.6;
         for (let i = 0; i < cfg.burstCount; i++) {
-          const bx = burstCenter + (Math.random() - 0.5) * 2.1;
-          const bz = 20.8 + Math.random() * 2.4;
-          spawnMob("red", bx, bz, i === 0 && Math.random() < 0.45 ? "red_brute" : "normal");
+          const bx = burstCenter + (Math.random() - 0.5) * 2.2;
+          const bz = 21.1 + Math.random() * 1.6;
+          spawnMob("red", bx, bz, i === 0 && Math.random() < 0.45 ? "red_brute" : "normal", 0, 1.45);
         }
-        addPopup(0, 2.3, 21.5, "×100 WAVE!", "#ff4d5a", 1.25);
+        addPopup(0, 2.4, 21.4, "×100 WAVE!", "#ff4d5a", 1.28);
       }
 
-      // 5. Update fast cannon energy bolts (for responsive +1 crate, pod & front-line red hits)
+      // 5. Fast cannon energy bolts
       for (let i = state.bolts.length - 1; i >= 0; i--) {
         const b = state.bolts[i];
         b.z += b.vz * dt;
         b.life -= dt;
         let hit = false;
 
-        // Check yellow +1 crates
         for (let ci = state.crates.length - 1; ci >= 0; ci--) {
           const cr = state.crates[ci];
-          if (Math.abs(b.x - cr.x) < 0.92 && Math.abs(b.z - cr.z) < 0.65) {
+          if (Math.abs(b.x - cr.x) < 0.94 && Math.abs(b.z - cr.z) < 0.65) {
             damageCrate(ci, b.dmg);
             hit = true;
             break;
@@ -2027,9 +2224,8 @@
         }
         if (hit) { state.bolts.splice(i, 1); continue; }
 
-        // Check orange Champion pods
         for (const pod of state.pods) {
-          if (!pod.broken && Math.abs(b.x - pod.x) < 0.85 && Math.abs(b.z - pod.z) < 0.85) {
+          if (!pod.broken && Math.abs(b.x - pod.x) < 0.88 && Math.abs(b.z - pod.z) < 0.88) {
             damagePod(pod, b.dmg);
             hit = true;
             break;
@@ -2037,11 +2233,10 @@
         }
         if (hit) { state.bolts.splice(i, 1); continue; }
 
-        // Check red mobs directly in front of the bolt
         for (let mi = state.mobs.length - 1; mi >= 0; mi--) {
           const rm = state.mobs[mi];
-          if (rm.team === "red" && rm.hp > 0 && Math.abs(b.x - rm.x) < rm.radius + 0.24 && Math.abs(b.z - rm.z) < 0.48) {
-            rm.hp -= b.dmg * 0.75;
+          if (rm.team === "red" && rm.hp > 0 && Math.abs(b.x - rm.x) < rm.radius + 0.25 && Math.abs(b.z - rm.z) < 0.5) {
+            rm.hp -= b.dmg * 0.78;
             rm.hitFlash = 1;
             if (rm.hp <= 0) {
               state.redsPopped++;
@@ -2058,7 +2253,7 @@
         }
       }
 
-      // 6. Build Spatial Hash Grid of RED mobs for fast O(N) collisions
+      // 6. Spatial Hash Grid of RED mobs
       gridHead.fill(-1);
       for (let i = 0; i < state.mobs.length; i++) {
         const m = state.mobs[i];
@@ -2069,16 +2264,13 @@
         }
       }
 
-      // 7. Update all mobs
+      // 7. Update all mobs (including parabolic jump arcs & forgiving gate magnetism!)
       let blueTotal = 0;
       let redTotal = 0;
 
       for (let i = state.mobs.length - 1; i >= 0; i--) {
         const m = state.mobs[i];
-        if (m.hp <= 0) {
-          state.mobs.splice(i, 1);
-          continue;
-        }
+        if (m.hp <= 0) { state.mobs.splice(i, 1); continue; }
 
         m.hitFlash = Math.max(0, m.hitFlash - dt * 8);
         const prevZ = m.z;
@@ -2086,46 +2278,74 @@
         m.x += m.vx * dt;
         m.vx *= Math.pow(0.08, dt);
 
-        // Gentle lane funneling toward center/boss when near the top, or toward player when red nears bottom
-        if (m.team === "blue" && m.z > 19.5) {
-          m.x += (state.boss.x - m.x) * dt * 1.4;
+        // Vertical drop/bounce physics (for mobs leaping off the ×100 bridge or cannon muzzle!)
+        if (m.y > 0 || m.vy !== 0) {
+          m.vy -= 14.5 * dt;
+          m.y += m.vy * dt;
+          if (m.y <= 0) {
+            m.y = 0;
+            m.vy = 0;
+          }
+        }
+
+        // Gentle gate-edge magnetism for blue mobs (feels super generous and crisp!)
+        if (m.team === "blue") {
+          for (const g of state.gates) {
+            const bit = 1 << g.id;
+            if ((m.passedMask & bit) === 0 && m.z < g.z && g.z - m.z < 2.2) {
+              const distX = g.x - m.x;
+              if (Math.abs(distX) < g.width * 0.72 && Math.abs(distX) > g.width * 0.36) {
+                m.x += Math.sign(distX) * dt * 1.65;
+              }
+            }
+          }
+          if (m.z > 19.2) m.x += (state.boss.x - m.x) * dt * 1.5;
         } else if (m.team === "red" && m.z < 5.5) {
           m.x += (state.cannon.x - m.x) * dt * 0.45;
         }
 
-        // Clamp within highway guardrails
-        if (m.x < -2.85) { m.x = -2.85; m.vx = Math.abs(m.vx); }
-        if (m.x > 2.85) { m.x = 2.85; m.vx = -Math.abs(m.vx); }
+        // Keep within highway guardrails
+        if (m.x < -3.05) { m.x = -3.05; m.vx = Math.abs(m.vx); }
+        if (m.x > 3.05) { m.x = 3.05; m.vx = -Math.abs(m.vx); }
 
         if (m.team === "blue") {
           blueTotal++;
 
-          // Blue mob vs Multiplier Gates
+          // Multiplier Gates
           for (const g of state.gates) {
             const bit = 1 << g.id;
             if ((m.passedMask & bit) === 0 && prevZ < g.z && m.z >= g.z) {
-              if (Math.abs(m.x - g.x) <= g.width * 0.54) {
+              if (Math.abs(m.x - g.x) <= g.width * 0.56) {
                 m.passedMask |= bit;
+                m.gateHits++;
                 g.pulse = 1.0;
-                sfx.multiply(g.val);
+                g.ripple = 1.0;
+                const isCombo = m.gateHits >= 2;
+                sfx.multiply(g.val, isCombo);
                 const extra = g.op === "mul" ? (g.val - 1) : g.val;
-                // Giants multiply too (capped so they feel awesome without crashing balance!)
                 const spawnCount = m.kind === "normal" ? extra : Math.min(2, extra);
                 for (let k = 0; k < spawnCount; k++) {
-                  const nx = m.x + (Math.random() - 0.5) * 0.75;
-                  const nz = m.z + 0.05 + Math.random() * 0.35;
-                  const child = spawnMob("blue", nx, nz, m.kind, m.passedMask);
-                  if (child) child.vx = (Math.random() - 0.5) * 2.4;
+                  const nx = m.x + (Math.random() - 0.5) * 0.82;
+                  const nz = m.z + 0.06 + Math.random() * 0.38;
+                  const child = spawnMob("blue", nx, nz, m.kind, m.passedMask, 0.25);
+                  if (child) {
+                    child.vx = (Math.random() - 0.5) * 2.5;
+                    child.gateHits = m.gateHits;
+                    child.vy = 1.8;
+                  }
                 }
-                addSparkBurst(m.x, 0.5, g.z, 3, g.color === "gold" ? "#ffe44d" : "#5ef278");
+                if (isCombo && Math.random() < 0.14) {
+                  addPopup(g.x, 1.8, g.z, `×${g.val * 3} COMBO!`, "#ffe44d", 1.15);
+                }
+                addSparkBurst(m.x, 0.55, g.z, 3, g.color === "gold" ? "#ffe44d" : "#5ef278");
               }
             }
           }
 
-          // Blue mob vs Yellow +1 Crates
+          // Yellow +1 Crates
           for (let ci = state.crates.length - 1; ci >= 0; ci--) {
             const cr = state.crates[ci];
-            if (Math.abs(m.x - cr.x) < 0.92 && Math.abs(m.z - cr.z) < 0.62) {
+            if (Math.abs(m.x - cr.x) < 0.94 && Math.abs(m.z - cr.z) < 0.62) {
               damageCrate(ci, m.dmg * 1.15);
               m.hp -= 1.2;
               if (m.hp <= 0) break;
@@ -2134,9 +2354,9 @@
           }
           if (m.hp <= 0) { state.mobs.splice(i, 1); continue; }
 
-          // Blue mob vs Orange Champion Pods
+          // Orange Champion Pods
           for (const pod of state.pods) {
-            if (!pod.broken && Math.abs(m.x - pod.x) < 0.88 && Math.abs(m.z - pod.z) < 0.82) {
+            if (!pod.broken && Math.abs(m.x - pod.x) < 0.9 && Math.abs(m.z - pod.z) < 0.85) {
               damagePod(pod, m.dmg * 1.15);
               m.hp -= 1.3;
               if (m.hp <= 0) break;
@@ -2145,8 +2365,8 @@
           }
           if (m.hp <= 0) { state.mobs.splice(i, 1); continue; }
 
-          // Blue mob vs Red mobs via Spatial Hash Grid
-          const col = Math.max(0, Math.min(GRID_COLS - 1, Math.floor((m.x + 3.2) / 6.4 * GRID_COLS)));
+          // Spatial Hash Grid clash vs Red mobs
+          const col = Math.max(0, Math.min(GRID_COLS - 1, Math.floor((m.x + 3.4) / 6.8 * GRID_COLS)));
           const row = Math.max(0, Math.min(GRID_ROWS - 1, Math.floor((m.z + 1.0) / 26.0 * GRID_ROWS)));
 
           outer:
@@ -2165,25 +2385,21 @@
                 const dz = rm.z - m.z;
                 const hitDist = m.radius + rm.radius + 0.08;
                 if (dx * dx + dz * dz <= hitDist * hitDist) {
-                  // Clash!
-                  const blueDeals = m.dmg;
-                  const redDeals = rm.dmg;
-                  rm.hp -= blueDeals;
-                  m.hp -= redDeals;
+                  rm.hp -= m.dmg;
+                  m.hp -= rm.dmg;
                   rm.hitFlash = 1;
                   m.hitFlash = 1;
 
                   if (rm.hp <= 0) {
                     state.redsPopped++;
-                    addSparkBurst(rm.x, 0.35, rm.z, rm.kind === "red_brute" ? 9 : 3, "#ff3b47");
+                    addSparkBurst(rm.x, 0.35, rm.z, rm.kind === "red_brute" ? 10 : 3, "#ff3b47");
                     sfx.pop();
                   }
                   if (m.hp <= 0) {
                     addSparkBurst(m.x, 0.35, m.z, 2, "#38b6ff");
                     break outer;
                   } else {
-                    // Champions cleave through with knockback!
-                    rm.z += 0.35;
+                    rm.z += 0.38;
                     if (m.kind === "normal") break outer;
                   }
                 }
@@ -2193,15 +2409,16 @@
 
           if (m.hp <= 0) { state.mobs.splice(i, 1); continue; }
 
-          // Blue mob reaches the Giant Boss at the summit!
-          if (m.z >= 22.8) {
-            const bossDmg = m.kind === "normal" ? m.dmg * 1.4 : m.dmg * 2.2;
+          // Summit Boss Assault
+          if (m.z >= 22.6) {
+            const bossDmg = m.kind === "normal" ? m.dmg * 1.4 : m.dmg * 2.25;
             state.boss.hp = Math.max(0, state.boss.hp - bossDmg);
             state.boss.hitFlash = 1.0;
-            addSparkBurst(state.boss.x + (Math.random() - 0.5) * 1.6, 2.2, 23.8, m.kind === "normal" ? 3 : 10, "#ffe066");
+            addSparkBurst(state.boss.x + (Math.random() - 0.5) * 1.6, 2.2, 23.8, m.kind === "normal" ? 3 : 12, "#ffe066");
             if (m.kind !== "normal") {
-              addPopup(state.boss.x, 3.8, 23.6, `-${Math.round(bossDmg)}!`, "#ffe066", 1.25);
-              addShake(6);
+              addShockwave(state.boss.x, 23.4, 2.6, "#ffe44d", 4);
+              addPopup(state.boss.x, 3.9, 23.6, `-${Math.round(bossDmg)}!`, "#ffe066", 1.28);
+              addShake(6.5);
             }
             sfx.pop();
             state.mobs.splice(i, 1);
@@ -2213,12 +2430,11 @@
         } else {
           // RED MOB
           redTotal++;
-          // Check breach of player's bottom defense line
-          if (m.z <= 0.65) {
+          if (m.z <= 0.72) {
             const breachDmg = m.kind === "red_brute" ? 14 : 3.2;
             state.defense = Math.max(0, state.defense - breachDmg);
             state.defenseFlash = 1.0;
-            addSparkBurst(m.x, 0.4, 0.65, 5, "#ff3b47");
+            addSparkBurst(m.x, 0.4, 0.72, 5, "#ff3b47");
             addShake(5);
             state.mobs.splice(i, 1);
             if (state.defense <= 0) {
@@ -2239,11 +2455,11 @@
       cr.hp -= dmg;
       cr.hitFlash = 1.0;
       cr.wobble = 1.0;
-      addDustBurst(cr.x, 0.45, cr.z - 0.25, 2, "#a88357", 0.55);
+      addDustBurst(cr.x, 0.45, cr.z - 0.25, 2, 0.55);
       if (cr.hp <= 0) {
-        // Chunky brown dust explosion just like the screenshot!
-        addDustBurst(cr.x, 0.5, cr.z, 18, "#9c7952", 1.25);
-        addSparkBurst(cr.x, 0.7, cr.z, 8, "#ffe44d");
+        addDustBurst(cr.x, 0.55, cr.z, 22, 1.35);
+        addSparkBurst(cr.x, 0.75, cr.z, 10, "#ffe44d");
+        addShockwave(cr.x, cr.z, 1.6, "#ffd43b", 3.5);
         addShake(5.5);
         sfx.crateBreak();
         state.stageCoins += 6;
@@ -2260,19 +2476,21 @@
       sfx.podTick();
       if (pod.count <= 0) {
         pod.broken = true;
-        // Shatter orange glass and unleash the trapped Champion!
-        addSparkBurst(pod.x, 0.9, pod.z, 28, "#ff922b");
-        addSparkBurst(pod.x, 1.1, pod.z, 16, "#ffe066");
-        addDustBurst(pod.x, 0.4, pod.z, 12, "#d8a46f", 1.1);
-        addShake(11);
+        state.hitStop = 0.045;
+        cam.zoomPunch = 1.0;
+        addShockwave(pod.x, pod.z, 2.8, "#ff922b", 5.5);
+        addSparkBurst(pod.x, 1.0, pod.z, 32, "#ff922b", "glass");
+        addSparkBurst(pod.x, 1.2, pod.z, 18, "#ffe066", "shard");
+        addDustBurst(pod.x, 0.4, pod.z, 14, 1.15);
+        addShake(11.5);
         sfx.podShatter();
-        const champ = spawnMob("blue", pod.x - 0.4, pod.z, pod.hero, 0);
-        if (champ) champ.vx = -2.2; // Leap onto the center lane!
-        // Also unleash an escort squad!
+        const champ = spawnMob("blue", pod.x - 0.35, pod.z, pod.hero, 0, 0.6);
+        if (champ) { champ.vx = -2.4; champ.vy = 3.2; }
         for (let k = 0; k < 10; k++) {
-          spawnMob("blue", pod.x - 0.3 + (Math.random() - 0.5) * 0.9, pod.z + (Math.random() - 0.5) * 0.8, "normal", 0);
+          const esc = spawnMob("blue", pod.x - 0.3 + (Math.random() - 0.5) * 0.9, pod.z + (Math.random() - 0.5) * 0.8, "normal", 0, 0.4);
+          if (esc) esc.vy = 2.0 + Math.random();
         }
-        addPopup(pod.x, 2.0, pod.z, `${pod.label} FREED!`, "#ffe066", 1.4);
+        addPopup(pod.x, 2.1, pod.z, `${pod.label} FREED!`, "#ffe066", 1.45);
         state.stageCoins += 25;
         save.coins += 25;
       }
@@ -2290,17 +2508,15 @@
       persistSave();
       sfx.victory();
       addShake(12);
+      cam.zoomPunch = 1.1;
+      addShockwave(state.boss.x, 23.6, 5.0, "#ffe44d", 6);
 
-      // Pop all remaining red mobs into celebratory gold confetti!
       for (const m of state.mobs) {
-        if (m.team === "red") {
-          addSparkBurst(m.x, 0.5, m.z, 4, "#ffe066");
-        }
+        if (m.team === "red") addSparkBurst(m.x, 0.5, m.z, 4, "#ffe066");
       }
       state.mobs = state.mobs.filter((m) => m.team === "blue");
-      addSparkBurst(state.boss.x, 2.4, state.boss.z, 45, "#ffe066");
-      addSparkBurst(state.boss.x, 2.4, state.boss.z, 35, "#46c0ff");
-
+      addSparkBurst(state.boss.x, 2.4, state.boss.z, 50, "#ffe066");
+      addSparkBurst(state.boss.x, 2.4, state.boss.z, 38, "#46c0ff");
       showEndModal(true);
     }
 
@@ -2333,11 +2549,10 @@
       ui.statPeak.textContent = state.peakBlue;
       ui.statEarned.textContent = `+${state.stageCoins}`;
 
-      if (won && hasNext) {
-        ui.playBtn.textContent = `NEXT: STAGE ${state.stageIdx + 2}`;
-      } else {
-        ui.playBtn.textContent = won ? `REPLAY STAGE ${state.stageIdx + 1}` : `RETRY STAGE ${state.stageIdx + 1}`;
-      }
+      ui.playBtn.textContent =
+        won && hasNext ? `NEXT: STAGE ${state.stageIdx + 2}` :
+        won ? `REPLAY STAGE ${state.stageIdx + 1}` :
+        `RETRY STAGE ${state.stageIdx + 1}`;
 
       updateUpgradeUI();
       renderStageSelector();
@@ -2351,7 +2566,10 @@
       ui.blueCount.textContent = blueTotal;
       ui.redCount.textContent = redTotal;
       ui.coinCount.textContent = save.coins;
-      ui.cannonTier.textContent = `CANNON TIER ${state.cannon.tier} · ${TIER_NAMES[state.cannon.tier - 1]}`;
+      ui.cannonTier.textContent =
+        `CANNON TIER ${state.cannon.tier} · ${TIER_NAMES[state.cannon.tier - 1]}` +
+        (state.cannon.overdrive ? " · OVERDRIVE" : "");
+      ui.cannonTier.classList.toggle("overdrive", state.cannon.overdrive);
 
       ui.defenseFill.style.width = `${state.defense}%`;
       ui.defenseFill.style.background =
@@ -2371,7 +2589,7 @@
     }
 
     // =========================================================================
-    // 3D PAINTER-SORTED RENDERING
+    // 3D DIORAMA & TOY-SHADED RENDERER
     // =========================================================================
     function quad(p1, p2, p3, p4, fill, stroke = null, lw = 1) {
       ctx.beginPath();
@@ -2387,7 +2605,6 @@
     function drawBox3D(x, y, z, w, h, d, colTop, colFront, colSide, stroke = null) {
       const hw = w * 0.5;
       const hd = d * 0.5;
-      // 8 corners
       const flb = cam.project(x - hw, y, z - hd);
       const frb = cam.project(x + hw, y, z - hd);
       const blb = cam.project(x - hw, y, z + hd);
@@ -2397,129 +2614,311 @@
       const blt = cam.project(x - hw, y + h, z + hd);
       const brt = cam.project(x + hw, y + h, z + hd);
 
-      // Draw whichever side face faces the camera
       if (cam.pos.x < x) {
-        quad(blb, flb, flt, blt, colSide, stroke, 1.2);
+        quad(blb, flb, flt, blt, colSide, stroke, 1.1);
       } else {
-        quad(frb, brb, brt, frt, colSide, stroke, 1.2);
+        quad(frb, brb, brt, frt, colSide, stroke, 1.1);
       }
-      // Front face (-Z)
-      quad(flb, frb, frt, flt, colFront, stroke, 1.2);
-      // Top face (+Y)
-      quad(flt, frt, brt, blt, colTop, stroke, 1.2);
+      quad(flb, frb, frt, flt, colFront, stroke, 1.1);
+      quad(flt, frt, brt, blt, colTop, stroke, 1.1);
 
       return { flb, frb, flt, frt, centerFront: cam.project(x, y + h * 0.5, z - hd) };
+    }
+
+    function drawDesertProp(prop) {
+      const p = cam.project(prop.x, 0, prop.z);
+      const s = p.scale * prop.s;
+      ctx.save();
+      if (prop.kind === "rock") {
+        // Warm desert cast shadow
+        ctx.fillStyle = "rgba(110, 68, 30, 0.24)";
+        ctx.beginPath();
+        ctx.ellipse(p.sx - s * 0.28, p.sy + s * 0.08, s * 0.72, s * 0.26, -0.15, 0, Math.PI * 2);
+        ctx.fill();
+        // Sculpted sandstone boulder
+        const rg = ctx.createRadialGradient(p.sx + s * 0.14, p.sy - s * 0.42, s * 0.08, p.sx, p.sy - s * 0.22, s * 0.72);
+        rg.addColorStop(0, "#ebd1a7");
+        rg.addColorStop(0.55, "#c99761");
+        rg.addColorStop(1, "#8f6137");
+        ctx.fillStyle = rg;
+        ctx.beginPath();
+        ctx.moveTo(p.sx - s * 0.55, p.sy + s * 0.05);
+        ctx.lineTo(p.sx - s * 0.42, p.sy - s * 0.44);
+        ctx.lineTo(p.sx + s * 0.08, p.sy - s * 0.62);
+        ctx.lineTo(p.sx + s * 0.52, p.sy - s * 0.34);
+        ctx.lineTo(p.sx + s * 0.6, p.sy + s * 0.08);
+        ctx.closePath();
+        ctx.fill();
+      } else {
+        // Cast shadow
+        ctx.fillStyle = "rgba(105, 65, 28, 0.24)";
+        ctx.beginPath();
+        ctx.ellipse(p.sx - s * 0.35, p.sy + s * 0.04, s * 0.55, s * 0.16, -0.12, 0, Math.PI * 2);
+        ctx.fill();
+        // Stylized 3D saguaro cactus
+        const cg = ctx.createLinearGradient(p.sx - s * 0.2, p.sy, p.sx + s * 0.2, p.sy);
+        cg.addColorStop(0, "#357a43");
+        cg.addColorStop(0.55, "#59ad5e");
+        cg.addColorStop(1, "#8bd678");
+        ctx.strokeStyle = cg;
+        ctx.lineCap = "round";
+        ctx.lineWidth = Math.max(4, s * 0.28);
+        ctx.beginPath();
+        ctx.moveTo(p.sx, p.sy);
+        ctx.lineTo(p.sx, p.sy - s * 1.15);
+        ctx.stroke();
+        // Left & right cactus arms
+        ctx.lineWidth = Math.max(3, s * 0.19);
+        ctx.beginPath();
+        ctx.moveTo(p.sx, p.sy - s * 0.52);
+        ctx.lineTo(p.sx - s * 0.32, p.sy - s * 0.58);
+        ctx.lineTo(p.sx - s * 0.32, p.sy - s * 0.92);
+        ctx.moveTo(p.sx, p.sy - s * 0.68);
+        ctx.lineTo(p.sx + s * 0.3, p.sy - s * 0.72);
+        ctx.lineTo(p.sx + s * 0.3, p.sy - s * 1.02);
+        ctx.stroke();
+      }
+      ctx.restore();
+    }
+
+    function drawAimGuide() {
+      if (state.mode !== "playing") return;
+      const cx = state.cannon.x;
+      // Determine what our aim line hits first so the aim dots color-code smartly!
+      let hitZ = 21.6;
+      let guideColor = state.cannon.overdrive ? "#ffe44d" : "#70e4ff";
+
+      for (const cr of state.crates) {
+        if (Math.abs(cx - cr.x) < 0.92 && cr.z < hitZ) {
+          hitZ = cr.z - 0.4;
+          guideColor = "#ffe44d";
+        }
+      }
+      for (const pod of state.pods) {
+        if (!pod.broken && Math.abs(cx - pod.x) < 0.88 && pod.z < hitZ) {
+          hitZ = pod.z - 0.6;
+          guideColor = "#ff9f43";
+        }
+      }
+      for (const g of state.gates) {
+        if (Math.abs(cx - g.x) <= g.width * 0.52 && g.z < hitZ) {
+          guideColor = g.color === "gold" ? "#ffe44d" : "#5ef278";
+        }
+      }
+
+      const phase = (state.time * 5.2) % 1.1;
+      ctx.save();
+      for (let z = 1.65 + phase; z < hitZ; z += 1.1) {
+        const p = cam.project(cx, 0.08, z);
+        const fade = Math.max(0.12, 1 - (z / hitZ) * 0.75);
+        const r = Math.max(2, p.scale * (state.cannon.overdrive ? 0.115 : 0.095));
+        ctx.globalAlpha = fade * (state.cannon.overdrive ? 0.82 : 0.52);
+        ctx.fillStyle = guideColor;
+        ctx.beginPath();
+        ctx.ellipse(p.sx, p.sy, r * 1.35, r * 0.7, 0, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.restore();
     }
 
     function drawDesertAndHighway() {
       const W = cam.w;
       const H = cam.h;
 
-      // 1. Warm sunlit desert sand backdrop
-      const sandGrad = ctx.createLinearGradient(0, 0, W * 0.65, H);
-      sandGrad.addColorStop(0, "#ebd0a4");
-      sandGrad.addColorStop(0.45, "#dfb884");
-      sandGrad.addColorStop(1, "#c89962");
+      // 1. Warm golden-hour sunlit desert sand backdrop
+      const sandGrad = ctx.createLinearGradient(W * 0.75, 0, W * 0.15, H);
+      sandGrad.addColorStop(0, "#f2d8ac");
+      sandGrad.addColorStop(0.35, "#e3bc86");
+      sandGrad.addColorStop(0.75, "#d2a26a");
+      sandGrad.addColorStop(1, "#be8c54");
       ctx.fillStyle = sandGrad;
       ctx.fillRect(0, 0, W, H);
 
-      // Subtle warm desert dunes on the left
+      // Subtle warm sand grain pattern
+      if (sandPattern) {
+        ctx.fillStyle = sandPattern;
+        ctx.fillRect(0, 0, W, H);
+      }
+
+      // Soft horizon sunlight glow & sculpted sand dune ridges
       ctx.save();
-      ctx.fillStyle = "rgba(182, 130, 74, 0.16)";
+      const sunGlow = ctx.createRadialGradient(W * 0.82, H * 0.06, 20, W * 0.82, H * 0.06, W * 0.6);
+      sunGlow.addColorStop(0, "rgba(255, 248, 224, 0.42)");
+      sunGlow.addColorStop(1, "rgba(255, 240, 200, 0)");
+      ctx.fillStyle = sunGlow;
+      ctx.fillRect(0, 0, W, H);
+
+      // Rolling sunlit dune contours across left & right desert
+      ctx.fillStyle = "rgba(170, 118, 62, 0.18)";
       ctx.beginPath();
-      ctx.ellipse(W * 0.14, H * 0.24, W * 0.28, H * 0.08, -0.18, 0, Math.PI * 2);
+      ctx.moveTo(0, H * 0.25);
+      ctx.quadraticCurveTo(W * 0.22, H * 0.16, W * 0.45, H * 0.28);
+      ctx.lineTo(W * 0.45, H * 0.35);
+      ctx.quadraticCurveTo(W * 0.22, H * 0.24, 0, H * 0.34);
+      ctx.closePath();
       ctx.fill();
-      ctx.fillStyle = "rgba(255, 240, 210, 0.16)";
+
+      ctx.fillStyle = "rgba(255, 242, 214, 0.2)";
       ctx.beginPath();
-      ctx.ellipse(W * 0.08, H * 0.56, W * 0.22, H * 0.06, -0.12, 0, Math.PI * 2);
+      ctx.moveTo(0, H * 0.56);
+      ctx.quadraticCurveTo(W * 0.18, H * 0.49, W * 0.38, H * 0.59);
+      ctx.lineTo(W * 0.38, H * 0.64);
+      ctx.quadraticCurveTo(W * 0.18, H * 0.55, 0, H * 0.62);
+      ctx.closePath();
+      ctx.fill();
+
+      ctx.fillStyle = "rgba(168, 116, 62, 0.15)";
+      ctx.beginPath();
+      ctx.moveTo(W * 0.68, H * 0.38);
+      ctx.quadraticCurveTo(W * 0.84, H * 0.3, W, H * 0.36);
+      ctx.lineTo(W, H * 0.46);
+      ctx.quadraticCurveTo(W * 0.84, H * 0.38, W * 0.68, H * 0.45);
+      ctx.closePath();
       ctx.fill();
       ctx.restore();
 
-      // Cast shadow from the elevated ×100 bridge deck onto the left desert sand (iconic detail from screenshot!)
+      // Desert diorama boulders & cacti (back-to-front)
+      for (let i = DESERT_PROPS.length - 1; i >= 0; i--) {
+        drawDesertProp(DESERT_PROPS[i]);
+      }
+
+      // Soft cast shadows from highway curb & elevated ×100 bridge onto left desert sand
       quad(
-        cam.project(-5.6, 0, 21.8),
-        cam.project(-3.0, 0, 21.8),
-        cam.project(-3.0, 0, 38.0),
-        cam.project(-6.2, 0, 38.0),
-        "rgba(92, 60, 30, 0.34)"
+        cam.project(-4.1, 0, -4.0),
+        cam.project(-3.3, 0, -4.0),
+        cam.project(-3.3, 0, 22.0),
+        cam.project(-4.1, 0, 22.0),
+        "rgba(96, 62, 28, 0.22)"
       );
       quad(
-        cam.project(-4.1, 0, 21.8),
-        cam.project(3.1, 0, 21.8),
-        cam.project(3.1, 0, 23.6),
-        cam.project(-4.1, 0, 23.6),
-        "rgba(52, 34, 18, 0.42)"
+        cam.project(-6.2, 0, 21.8),
+        cam.project(-3.3, 0, 21.8),
+        cam.project(-3.3, 0, 38.0),
+        cam.project(-6.8, 0, 38.0),
+        "rgba(88, 56, 26, 0.34)"
+      );
+      quad(
+        cam.project(-4.4, 0, 21.8),
+        cam.project(3.35, 0, 21.8),
+        cam.project(3.35, 0, 23.6),
+        cam.project(-4.4, 0, 23.6),
+        "rgba(44, 28, 14, 0.44)"
       );
 
-      // 2. Main lower asphalt highway (z = -4.5 .. 22.4)
-      const roadFL = cam.project(-3.1, 0, -4.5);
-      const roadFR = cam.project(3.1, 0, -4.5);
-      const roadBL = cam.project(-3.1, 0, 22.4);
-      const roadBR = cam.project(3.1, 0, 22.4);
+      // 2. Main 3-lane Asphalt Highway (wider x ∈ [-3.35, 3.35] for chunky arcade scale!)
+      const roadFL = cam.project(-3.35, 0, -4.5);
+      const roadFR = cam.project(3.35, 0, -4.5);
+      const roadBL = cam.project(-3.35, 0, 22.4);
+      const roadBR = cam.project(3.35, 0, 22.4);
 
       const roadGrad = ctx.createLinearGradient(0, roadBL.sy, 0, roadFL.sy);
-      roadGrad.addColorStop(0, "#817e85");
-      roadGrad.addColorStop(0.55, "#949097");
-      roadGrad.addColorStop(1, "#a29fa6");
+      roadGrad.addColorStop(0, "#7c7982");
+      roadGrad.addColorStop(0.45, "#928e96");
+      roadGrad.addColorStop(1, "#a6a2aa");
       quad(roadFL, roadFR, roadBR, roadBL, roadGrad);
 
-      // Road side curb thickness
-      const curbX = cam.pos.x < 0 ? -3.1 : 3.1;
+      // Overlay subtle asphalt grain texture clipped to road quad
+      if (roadPattern) {
+        ctx.save();
+        ctx.beginPath();
+        ctx.moveTo(roadFL.sx, roadFL.sy);
+        ctx.lineTo(roadFR.sx, roadFR.sy);
+        ctx.lineTo(roadBR.sx, roadBR.sy);
+        ctx.lineTo(roadBL.sx, roadBL.sy);
+        ctx.closePath();
+        ctx.clip();
+        ctx.fillStyle = roadPattern;
+        ctx.fillRect(0, 0, W, H);
+        // Subtle ambient occlusion shading near bridge overhang
+        const aoGrad = ctx.createLinearGradient(0, roadBL.sy, 0, roadBL.sy + 95);
+        aoGrad.addColorStop(0, "rgba(22, 16, 20, 0.45)");
+        aoGrad.addColorStop(1, "rgba(22, 16, 20, 0)");
+        ctx.fillStyle = aoGrad;
+        ctx.fillRect(0, roadBL.sy, W, 95);
+        ctx.restore();
+      }
+
+      // Road curb thickness on camera-facing side
+      const curbX = cam.pos.x < 0 ? -3.35 : 3.35;
       quad(
-        cam.project(curbX, -0.55, -4.5),
+        cam.project(curbX, -0.58, -4.5),
         cam.project(curbX, 0, -4.5),
         cam.project(curbX, 0, 22.4),
-        cam.project(curbX, -0.55, 22.4),
-        "#5d585e"
+        cam.project(curbX, -0.58, 22.4),
+        "#5b555c"
       );
 
-      // Subtle painted lane stripes (x = -1.0 and x = +1.0)
-      for (const lx of [-1.0, 1.0]) {
+      // Crisp painted white lane dividers (x = -1.12 and x = +1.12)
+      for (const lx of [-1.12, 1.12]) {
         quad(
-          cam.project(lx - 0.055, 0.01, -4.2),
-          cam.project(lx + 0.055, 0.01, -4.2),
-          cam.project(lx + 0.055, 0.01, 21.9),
-          cam.project(lx - 0.055, 0.01, 21.9),
-          "rgba(248, 248, 252, 0.78)"
+          cam.project(lx - 0.06, 0.01, -4.2),
+          cam.project(lx + 0.06, 0.01, -4.2),
+          cam.project(lx + 0.06, 0.01, 21.9),
+          cam.project(lx - 0.06, 0.01, 21.9),
+          "rgba(250, 250, 254, 0.82)"
         );
       }
 
-      // Defense hazard line at z = 0.75
-      const hazardAlpha = state.defenseFlash > 0 ? 0.85 : 0.25;
+      // Subtle dashed center-line defense threshold at z = 0.8
+      const hazardAlpha = state.defenseFlash > 0 ? 0.85 : 0.24;
       quad(
-        cam.project(-3.0, 0.02, 0.62),
-        cam.project(3.0, 0.02, 0.62),
-        cam.project(3.0, 0.02, 0.82),
-        cam.project(-3.0, 0.02, 0.82),
+        cam.project(-3.2, 0.015, 0.72),
+        cam.project(3.2, 0.015, 0.72),
+        cam.project(3.2, 0.015, 0.9),
+        cam.project(-3.2, 0.015, 0.9),
         state.defenseFlash > 0 ? `rgba(255, 59, 71, ${hazardAlpha})` : `rgba(255, 255, 255, ${hazardAlpha})`
       );
 
-      // 3. Wooden / Iron Guardrails along both edges (z = -2 .. 21.5)
-      for (const sideX of [-3.12, 3.12]) {
-        // Horizontal wooden beams
-        for (const railY of [0.22, 0.44]) {
+      // Aiming preview beads on the asphalt
+      drawAimGuide();
+
+      // Ground shockwave rings
+      for (const sw of state.shockwaves) {
+        const p = cam.project(sw.x, 0.05, sw.z);
+        const alpha = Math.max(0, sw.life / sw.maxLife);
+        ctx.save();
+        ctx.globalAlpha = alpha * 0.85;
+        ctx.strokeStyle = sw.color;
+        ctx.lineWidth = Math.max(1.5, sw.lw * alpha);
+        ctx.beginPath();
+        ctx.ellipse(p.sx, p.sy, p.scale * sw.r, p.scale * sw.r * 0.42, 0, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      // 3. Wooden / Iron Guardrails along both borders with cast shadows
+      for (const sideX of [-3.38, 3.38]) {
+        for (const railY of [0.22, 0.46]) {
           const p0 = cam.project(sideX, railY, -2.5);
           const p1 = cam.project(sideX, railY, 21.8);
-          ctx.strokeStyle = "#7a5337";
-          ctx.lineWidth = Math.max(2, p0.scale * 0.05);
+          ctx.strokeStyle = "#6e472d";
+          ctx.lineWidth = Math.max(2.2, p0.scale * 0.058);
           ctx.beginPath();
           ctx.moveTo(p0.sx, p0.sy);
           ctx.lineTo(p1.sx, p1.sy);
           ctx.stroke();
 
-          ctx.strokeStyle = "#a6754f";
-          ctx.lineWidth = Math.max(1, p0.scale * 0.02);
+          ctx.strokeStyle = "#b8845a";
+          ctx.lineWidth = Math.max(1.1, p0.scale * 0.022);
           ctx.beginPath();
-          ctx.moveTo(p0.sx, p0.sy - 1);
-          ctx.lineTo(p1.sx, p1.sy - 1);
+          ctx.moveTo(p0.sx, p0.sy - 1.2);
+          ctx.lineTo(p1.sx, p1.sy - 1.2);
           ctx.stroke();
         }
-        // Vertical fence posts
-        for (let pz = -1.5; pz <= 21.5; pz += 1.45) {
+        for (let pz = -1.5; pz <= 21.5; pz += 1.4) {
           const pb = cam.project(sideX, 0, pz);
-          const pt = cam.project(sideX, 0.56, pz);
-          ctx.strokeStyle = "#5c3b24";
-          ctx.lineWidth = Math.max(2, pb.scale * 0.075);
+          const pt = cam.project(sideX, 0.58, pz);
+          // Cast post shadow
+          const ps = cam.project(sideX - 0.32, 0, pz);
+          ctx.strokeStyle = "rgba(42, 26, 14, 0.25)";
+          ctx.lineWidth = Math.max(1.5, pb.scale * 0.05);
+          ctx.beginPath();
+          ctx.moveTo(pb.sx, pb.sy);
+          ctx.lineTo(ps.sx, ps.sy);
+          ctx.stroke();
+          // Vertical timber post
+          ctx.strokeStyle = "#593720";
+          ctx.lineWidth = Math.max(2.4, pb.scale * 0.082);
           ctx.beginPath();
           ctx.moveTo(pb.sx, pb.sy);
           ctx.lineTo(pt.sx, pt.sy);
@@ -2527,70 +2926,75 @@
         }
       }
 
-      // 4. Elevated Upper Bridge Deck (z = 22.0 .. 38.0, y = 1.45) + Giant Red Horde Carpet + ×100 Banner!
-      const deckY = 1.45;
-      // Dark underside wall under deck
+      // 4. Elevated Upper Bridge Deck (z = 22.0 .. 38.0, y = 1.5) + Packed 3D Red Swarm + ×100 Banner!
+      const deckY = 1.5;
+      // Bridge underpass & support piers
       quad(
-        cam.project(-3.2, 0, 22.0),
-        cam.project(3.2, 0, 22.0),
-        cam.project(3.2, deckY, 22.0),
-        cam.project(-3.2, deckY, 22.0),
-        "#3e332f"
+        cam.project(-3.45, 0, 22.0),
+        cam.project(3.45, 0, 22.0),
+        cam.project(3.45, deckY, 22.0),
+        cam.project(-3.45, deckY, 22.0),
+        "#362c28"
       );
-      // Left deck side girder
+      for (const px of [-2.8, 0, 2.8]) {
+        drawBox3D(px, 0, 22.15, 0.55, deckY, 0.55, "#5c4d45", "#4a3d37", "#2e2521");
+      }
+      // Upper bridge deck floor
       quad(
-        cam.project(-3.2, 0, 22.0),
-        cam.project(-3.2, deckY, 22.0),
-        cam.project(-3.2, deckY, 38.0),
-        cam.project(-3.2, 0.4, 38.0),
-        "#614c3f"
-      );
-      // Upper bridge floor
-      quad(
-        cam.project(-3.15, deckY, 22.0),
-        cam.project(3.15, deckY, 22.0),
-        cam.project(3.15, deckY, 38.0),
-        cam.project(-3.15, deckY, 38.0),
-        "#8f141e"
+        cam.project(-3.4, deckY, 22.0),
+        cam.project(3.4, deckY, 22.0),
+        cam.project(3.4, deckY, 38.0),
+        cam.project(-3.4, deckY, 38.0),
+        "#8c121d"
       );
 
-      // Dense packed sea of red mobs marching down the upper deck!
+      // Dense packed carpet of vinyl red mobs marching down the upper deck!
       const deckSorted = [...state.deckCrowd].sort((a, b) => b.z - a.z);
       for (let i = 0; i < deckSorted.length; i++) {
         const d = deckSorted[i];
         const hop = Math.abs(Math.sin(state.time * 8 + d.phase)) * 0.1;
         const p = cam.project(d.x, deckY + hop, d.z);
-        const sz = p.scale * 0.62;
-        const sprite = SPRITES.red[(Math.floor(state.time * 7 + d.phase) & 1)];
-        ctx.drawImage(sprite, p.sx - sz * 0.5, p.sy - sz * 0.85, sz, sz);
+        const sz = p.scale * 0.65;
+        const frame = Math.floor(state.time * 9 + d.phase) & 3;
+        ctx.drawImage(SPRITES.red[frame], p.sx - sz * 0.5, p.sy - sz * 0.86, sz, sz);
       }
 
-      // Giant Boss standing proudly on the upper deck!
+      // Giant Sun Titan Boss on upper deck
       drawGiantBoss(deckY);
 
-      // Iconic glowing ORANGE-YELLOW ×100 Banner across the front lip of the elevated bridge!
-      const bFL = cam.project(-3.28, deckY - 0.1, 21.85);
-      const bFR = cam.project(3.28, deckY - 0.1, 21.85);
-      const bTL = cam.project(-3.28, deckY + 0.92, 21.85);
-      const bTR = cam.project(3.28, deckY + 0.92, 21.85);
-      const bTopL = cam.project(-3.28, deckY + 0.92, 22.3);
-      const bTopR = cam.project(3.28, deckY + 0.92, 22.3);
+      // Iconic glowing ORANGE-GOLD ×100 Banner across the front lip of the elevated bridge
+      const bFL = cam.project(-3.55, deckY - 0.1, 21.85);
+      const bFR = cam.project(3.55, deckY - 0.1, 21.85);
+      const bTL = cam.project(-3.55, deckY + 0.96, 21.85);
+      const bTR = cam.project(3.55, deckY + 0.96, 21.85);
+      const bTopL = cam.project(-3.55, deckY + 0.96, 22.35);
+      const bTopR = cam.project(3.55, deckY + 0.96, 22.35);
 
       const bannerGrad = ctx.createLinearGradient(0, bTL.sy, 0, bFL.sy);
-      bannerGrad.addColorStop(0, "#ffd43b");
-      bannerGrad.addColorStop(0.5, "#ff9900");
-      bannerGrad.addColorStop(1, "#e66000");
+      bannerGrad.addColorStop(0, "#ffe45e");
+      bannerGrad.addColorStop(0.45, "#ffa200");
+      bannerGrad.addColorStop(1, "#de5600");
       quad(bFL, bFR, bTR, bTL, bannerGrad, "#6e2c00", 2);
-      quad(bTL, bTR, bTopR, bTopL, "#ffe866");
+      quad(bTL, bTR, bTopR, bTopL, "#fff08a");
+
+      // Specular highlight stripe across banner
+      const bMidL = cam.project(-3.45, deckY + 0.72, 21.83);
+      const bMidR = cam.project(3.45, deckY + 0.72, 21.83);
+      ctx.strokeStyle = "rgba(255, 255, 255, 0.42)";
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.moveTo(bMidL.sx, bMidL.sy);
+      ctx.lineTo(bMidR.sx, bMidR.sy);
+      ctx.stroke();
 
       const bannerMid = cam.project(0.05, deckY + 0.42, 21.8);
-      const fontSize = Math.max(18, Math.min(50, bannerMid.scale * 0.88));
+      const fontSize = Math.max(20, Math.min(52, bannerMid.scale * 0.92));
       ctx.save();
       ctx.font = `900 ${fontSize}px ${getComputedStyle(document.documentElement).getPropertyValue("--font-display")}`;
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
       ctx.lineWidth = Math.max(4, fontSize * 0.18);
-      ctx.strokeStyle = "#331400";
+      ctx.strokeStyle = "#3b1700";
       ctx.lineJoin = "round";
       ctx.strokeText(STAGES[state.stageIdx].bannerLabel, bannerMid.sx, bannerMid.sy);
       ctx.fillStyle = "#ffffff";
@@ -2602,75 +3006,97 @@
       const b = state.boss;
       if (b.hp <= 0) return;
       const p = cam.project(b.x, deckY + b.bob, b.z);
-      const s = p.scale * 2.1;
+      const s = p.scale * 2.25;
+      const armSwing = Math.sin(state.time * 5.2) * 0.14;
 
       ctx.save();
       ctx.translate(p.sx, p.sy);
 
-      // Shadow
-      ctx.fillStyle = "rgba(30, 8, 8, 0.4)";
+      // Soft ground shadow
+      ctx.fillStyle = "rgba(30, 6, 8, 0.42)";
       ctx.beginPath();
-      ctx.ellipse(0, 0, s * 0.55, s * 0.2, 0, 0, Math.PI * 2);
+      ctx.ellipse(0, 0, s * 0.58, s * 0.22, 0, 0, Math.PI * 2);
       ctx.fill();
 
-      // Yellow-gold armored giant body (matching the top-right giant in screenshot!)
       const flash = b.hitFlash > 0.25;
-      ctx.fillStyle = flash ? "#ffffff" : "#ffcf26";
+      const goldBody = ctx.createRadialGradient(-s * 0.15, -s * 0.85, s * 0.1, 0, -s * 0.65, s * 0.72);
+      goldBody.addColorStop(0, flash ? "#ffffff" : "#fff18a");
+      goldBody.addColorStop(0.55, flash ? "#ffffff" : "#ffca1a");
+      goldBody.addColorStop(1, flash ? "#ffe8a3" : "#cc7a00");
+
       ctx.strokeStyle = "#5c1b0c";
-      ctx.lineWidth = Math.max(2.5, s * 0.05);
+      ctx.lineWidth = Math.max(2.2, s * 0.042);
 
       // Legs
+      ctx.fillStyle = goldBody;
       ctx.beginPath();
-      ctx.roundRect(-s * 0.34, -s * 0.36, s * 0.24, s * 0.38, s * 0.08);
-      ctx.roundRect(s * 0.1, -s * 0.36, s * 0.24, s * 0.38, s * 0.08);
+      ctx.roundRect(-s * 0.34, -s * 0.38, s * 0.25, s * 0.4, s * 0.09);
+      ctx.roundRect(s * 0.09, -s * 0.38, s * 0.25, s * 0.4, s * 0.09);
       ctx.fill();
       ctx.stroke();
 
-      // Massive muscular torso
+      // Animated stomping arms
+      for (const side of [-1, 1]) {
+        ctx.save();
+        ctx.translate(side * s * 0.54, -s * 0.78);
+        ctx.rotate(side * (0.2 + armSwing));
+        ctx.fillStyle = goldBody;
+        ctx.beginPath();
+        ctx.roundRect(-s * 0.14, 0, s * 0.28, s * 0.48, s * 0.12);
+        ctx.fill();
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      // Muscular torso
+      ctx.fillStyle = goldBody;
       ctx.beginPath();
-      ctx.roundRect(-s * 0.52, -s * 1.05, s * 1.04, s * 0.78, s * 0.28);
+      ctx.roundRect(-s * 0.52, -s * 1.06, s * 1.04, s * 0.78, s * 0.3);
       ctx.fill();
       ctx.stroke();
 
-      // Red shoulder armor & chest star emblem
-      ctx.fillStyle = flash ? "#ffffff" : "#e62432";
+      // Crimson metallic pauldrons & chest reactor
+      const redArmor = ctx.createRadialGradient(-s * 0.08, -s * 0.75, s * 0.05, 0, -s * 0.68, s * 0.35);
+      redArmor.addColorStop(0, flash ? "#ffffff" : "#ff757d");
+      redArmor.addColorStop(0.5, flash ? "#ffffff" : "#e61c2d");
+      redArmor.addColorStop(1, "#820713");
+      ctx.fillStyle = redArmor;
       ctx.beginPath();
-      ctx.arc(-s * 0.5, -s * 0.82, s * 0.22, 0, Math.PI * 2);
-      ctx.arc(s * 0.5, -s * 0.82, s * 0.22, 0, Math.PI * 2);
+      ctx.arc(-s * 0.52, -s * 0.84, s * 0.22, 0, Math.PI * 2);
+      ctx.arc(s * 0.52, -s * 0.84, s * 0.22, 0, Math.PI * 2);
       ctx.fill();
       ctx.stroke();
 
-      // Chest star
       ctx.beginPath();
-      ctx.arc(0, -s * 0.68, s * 0.16, 0, Math.PI * 2);
+      ctx.arc(0, -s * 0.68, s * 0.17, 0, Math.PI * 2);
       ctx.fill();
       ctx.stroke();
 
       // Head & furious eyes
-      ctx.fillStyle = flash ? "#ffffff" : "#ffcf26";
+      ctx.fillStyle = goldBody;
       ctx.beginPath();
-      ctx.arc(0, -s * 1.2, s * 0.3, 0, Math.PI * 2);
+      ctx.arc(0, -s * 1.22, s * 0.31, 0, Math.PI * 2);
       ctx.fill();
       ctx.stroke();
 
       ctx.fillStyle = "#ffffff";
       ctx.beginPath();
-      ctx.arc(-s * 0.1, -s * 1.2, s * 0.075, 0, Math.PI * 2);
-      ctx.arc(s * 0.1, -s * 1.2, s * 0.075, 0, Math.PI * 2);
+      ctx.arc(-s * 0.1, -s * 1.22, s * 0.075, 0, Math.PI * 2);
+      ctx.arc(s * 0.1, -s * 1.22, s * 0.075, 0, Math.PI * 2);
       ctx.fill();
       ctx.fillStyle = "#180a0a";
       ctx.beginPath();
-      ctx.arc(-s * 0.1, -s * 1.19, s * 0.036, 0, Math.PI * 2);
-      ctx.arc(s * 0.1, -s * 1.19, s * 0.036, 0, Math.PI * 2);
+      ctx.arc(-s * 0.1, -s * 1.21, s * 0.038, 0, Math.PI * 2);
+      ctx.arc(s * 0.1, -s * 1.21, s * 0.038, 0, Math.PI * 2);
       ctx.fill();
 
-      // Floating HP bar right over Boss (matching screenshot top-right "50..." red bar!)
-      const bw = Math.max(54, s * 1.35);
-      const bh = Math.max(10, s * 0.22);
-      const by = -s * 1.72;
-      ctx.fillStyle = "rgba(25, 10, 12, 0.85)";
+      // Floating HP bar
+      const bw = Math.max(58, s * 1.42);
+      const bh = Math.max(11, s * 0.23);
+      const by = -s * 1.75;
+      ctx.fillStyle = "rgba(22, 8, 12, 0.86)";
       ctx.beginPath();
-      ctx.roundRect(-bw * 0.5, by, bw, bh, 5);
+      ctx.roundRect(-bw * 0.5, by, bw, bh, 6);
       ctx.fill();
       ctx.fillStyle = "#ff2d3d";
       ctx.beginPath();
@@ -2685,90 +3111,129 @@
       ctx.strokeText(`${Math.ceil(b.hp)}`, 0, by + bh * 0.5);
       ctx.fillStyle = "#ffffff";
       ctx.fillText(`${Math.ceil(b.hp)}`, 0, by + bh * 0.5);
-
       ctx.restore();
     }
 
     function drawCrate(cr) {
-      const wobX = Math.sin(cr.wobble * 22) * cr.wobble * 0.08;
+      const wobX = Math.sin(cr.wobble * 24) * cr.wobble * 0.09;
       const flash = cr.hitFlash > 0.25;
+
+      // Ground contact shadow
+      const sh = cam.project(cr.x + wobX - 0.18, 0.01, cr.z);
+      ctx.fillStyle = "rgba(35, 22, 8, 0.28)";
+      ctx.beginPath();
+      ctx.ellipse(sh.sx, sh.sy, sh.scale * 0.92, sh.scale * 0.34, 0, 0, Math.PI * 2);
+      ctx.fill();
+
       const box = drawBox3D(
         cr.x + wobX,
         0,
         cr.z,
-        1.52,
-        1.08,
-        0.66,
-        flash ? "#fff8cc" : "#fff166",
-        flash ? "#ffffff" : "#ffd000",
-        flash ? "#ffe580" : "#d99200",
-        "#915c00"
+        1.64,
+        1.12,
+        0.72,
+        flash ? "#fffbe0" : "#fff275",
+        flash ? "#ffffff" : "#ffc800",
+        flash ? "#ffe580" : "#d48800",
+        "#945d00"
       );
 
-      // Bold comic "+1" label on the front face
+      // Subtle glossy top highlight strip on front face
+      ctx.strokeStyle = "rgba(255, 255, 255, 0.55)";
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(box.flt.sx + 4, box.flt.sy + 3);
+      ctx.lineTo(box.frt.sx - 4, box.frt.sy + 3);
+      ctx.stroke();
+
+      // Bold "+1" comic lettering
       const p = box.centerFront;
-      const fs = Math.max(13, Math.min(34, p.scale * 0.52));
+      const fs = Math.max(15, Math.min(36, p.scale * 0.55));
       ctx.save();
       ctx.font = `900 ${fs}px ${getComputedStyle(document.documentElement).getPropertyValue("--font-display")}`;
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
-      ctx.lineWidth = Math.max(3, fs * 0.18);
-      ctx.strokeStyle = "#3b2300";
+      ctx.lineWidth = Math.max(3.5, fs * 0.18);
+      ctx.strokeStyle = "#422400";
       ctx.lineJoin = "round";
       ctx.strokeText(`+${cr.xp}`, p.sx, p.sy);
       ctx.fillStyle = "#ffffff";
       ctx.fillText(`+${cr.xp}`, p.sx, p.sy);
 
-      // Tiny HP bar when damaged
       if (cr.hp < cr.maxHp) {
-        const bw = p.scale * 0.9;
-        const bh = Math.max(4, p.scale * 0.1);
-        const topP = cam.project(cr.x + wobX, 1.24, cr.z - 0.2);
-        ctx.fillStyle = "rgba(0,0,0,0.6)";
-        ctx.fillRect(topP.sx - bw * 0.5, topP.sy, bw, bh);
+        const bw = p.scale * 0.92;
+        const bh = Math.max(4.5, p.scale * 0.1);
+        const topP = cam.project(cr.x + wobX, 1.28, cr.z - 0.2);
+        ctx.fillStyle = "rgba(0,0,0,0.62)";
+        ctx.beginPath();
+        ctx.roundRect(topP.sx - bw * 0.5, topP.sy, bw, bh, 3);
+        ctx.fill();
         ctx.fillStyle = "#fff166";
-        ctx.fillRect(topP.sx - bw * 0.5 + 1, topP.sy + 1, (bw - 2) * Math.max(0, cr.hp / cr.maxHp), bh - 2);
+        ctx.beginPath();
+        ctx.roundRect(topP.sx - bw * 0.5 + 1, topP.sy + 1, (bw - 2) * Math.max(0, cr.hp / cr.maxHp), bh - 2, 2);
+        ctx.fill();
       }
       ctx.restore();
     }
 
     function drawGate(g) {
       const stretch = 1 + g.pulse * 0.18;
-      const h = 1.28 * stretch;
+      const h = 1.34 * stretch;
       const hw = g.width * 0.5;
       const palette =
-        g.color === "blue" ? { body: "rgba(38, 165, 255, 0.84)", top: "#7fd6ff", post: "#0c5ec2", stroke: "#08346e" } :
-        g.color === "gold" ? { body: "rgba(255, 186, 16, 0.88)", top: "#fff07c", post: "#c97400", stroke: "#633200" } :
-        { body: "rgba(42, 206, 72, 0.84)", top: "#7ef58a", post: "#168a2b", stroke: "#0b4717" };
+        g.color === "blue" ? { bodyTop: "rgba(95, 205, 255, 0.86)", bodyBot: "rgba(20, 128, 245, 0.72)", glow: "rgba(56, 182, 255, 0.25)", top: "#8ce0ff", post: "#0c5ec2", stroke: "#083670" } :
+        g.color === "gold" ? { bodyTop: "rgba(255, 232, 102, 0.9)", bodyBot: "rgba(245, 148, 0, 0.78)", glow: "rgba(255, 212, 59, 0.28)", top: "#fff28c", post: "#c97400", stroke: "#633200" } :
+        { bodyTop: "rgba(104, 242, 122, 0.86)", bodyBot: "rgba(28, 178, 56, 0.74)", glow: "rgba(46, 209, 76, 0.25)", top: "#94f79e", post: "#148228", stroke: "#0a4215" };
 
-      // Translucent glowing 3D gate wall
+      // Glowing reflection pool on asphalt beneath the gate
+      const gp = cam.project(g.x, 0.01, g.z);
+      ctx.fillStyle = palette.glow;
+      ctx.beginPath();
+      ctx.ellipse(gp.sx, gp.sy, gp.scale * hw * 1.15, gp.scale * 0.36, 0, 0, Math.PI * 2);
+      ctx.fill();
+
       const flb = cam.project(g.x - hw, 0, g.z);
       const frb = cam.project(g.x + hw, 0, g.z);
       const flt = cam.project(g.x - hw, h, g.z);
       const frt = cam.project(g.x + hw, h, g.z);
-      const blt = cam.project(g.x - hw, h, g.z + 0.24);
-      const brt = cam.project(g.x + hw, h, g.z + 0.24);
+      const blt = cam.project(g.x - hw, h, g.z + 0.26);
+      const brt = cam.project(g.x + hw, h, g.z + 0.26);
 
-      quad(flb, frb, frt, flt, palette.body, palette.stroke, 2);
+      // Translucent gradient energy curtain
+      const gGrad = ctx.createLinearGradient(0, flt.sy, 0, flb.sy);
+      gGrad.addColorStop(0, palette.bodyTop);
+      gGrad.addColorStop(1, palette.bodyBot);
+      quad(flb, frb, frt, flt, gGrad, palette.stroke, 1.8);
+
+      // Animated rising shimmer band inside the energy membrane!
+      const shimH = ((state.time * 0.85 + g.id * 0.37) % 1) * h;
+      const sL = cam.project(g.x - hw + 0.08, shimH, g.z - 0.01);
+      const sR = cam.project(g.x + hw - 0.08, shimH, g.z - 0.01);
+      ctx.strokeStyle = `rgba(255, 255, 255, ${0.28 + g.ripple * 0.45})`;
+      ctx.lineWidth = Math.max(2, gp.scale * 0.09);
+      ctx.beginPath();
+      ctx.moveTo(sL.sx, sL.sy);
+      ctx.lineTo(sR.sx, sR.sy);
+      ctx.stroke();
+
+      // Top glossy rim & metallic side posts
       quad(flt, frt, brt, blt, palette.top, palette.stroke, 1.4);
-
-      // Glossy top bar & side posts
       for (const sx of [-hw, hw]) {
-        drawBox3D(g.x + sx, 0, g.z + 0.08, 0.18, h + 0.14, 0.24, palette.top, palette.post, palette.stroke, palette.stroke);
+        drawBox3D(g.x + sx, 0, g.z + 0.08, 0.2, h + 0.16, 0.26, palette.top, palette.post, palette.stroke, palette.stroke);
       }
 
-      // Bold comic multiplier label ("×3", "×4", "+8")
-      const mid = cam.project(g.x, h * 0.56, g.z - 0.04);
-      const fs = Math.max(16, Math.min(44, mid.scale * 0.72 * stretch));
+      // Bold extruded multiplier text
+      const mid = cam.project(g.x, h * 0.55, g.z - 0.04);
+      const fs = Math.max(18, Math.min(46, mid.scale * 0.74 * stretch));
       const label = g.op === "mul" ? `×${g.val}` : `+${g.val}`;
       ctx.save();
       ctx.font = `900 ${fs}px ${getComputedStyle(document.documentElement).getPropertyValue("--font-display")}`;
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
       ctx.lineWidth = Math.max(4, fs * 0.2);
-      ctx.strokeStyle = "#0e2b14";
+      ctx.strokeStyle = "#0b2912";
       ctx.lineJoin = "round";
-      ctx.strokeText(label, mid.sx, mid.sy);
+      ctx.strokeText(label, mid.sx, mid.sy + 2);
       ctx.fillStyle = "#ffffff";
       ctx.fillText(label, mid.sx, mid.sy);
       ctx.restore();
@@ -2778,57 +3243,67 @@
       if (pod.broken) return;
       const flash = pod.hitFlash > 0.25;
 
-      // Pedestal base
-      drawBox3D(pod.x, 0, pod.z, 1.45, 0.26, 1.32, "#9c724c", "#755134", "#543822", "#382414");
+      // Pedestal shadow & warm orange glow
+      const gp = cam.project(pod.x, 0.02, pod.z);
+      ctx.fillStyle = "rgba(255, 136, 36, 0.24)";
+      ctx.beginPath();
+      ctx.ellipse(gp.sx, gp.sy, gp.scale * 1.0, gp.scale * 0.42, 0, 0, Math.PI * 2);
+      ctx.fill();
 
-      // Draw trapped Champion standing inside the pod!
-      const heroPos = cam.project(pod.x, 0.28 + Math.sin(state.time * 4 + pod.id) * 0.05, pod.z);
-      const heroSz = heroPos.scale * 1.45;
+      // Tiered bronze/stone pedestal
+      drawBox3D(pod.x, 0, pod.z, 1.52, 0.28, 1.38, "#ad7e54", "#7a5335", "#523520", "#382414");
+
+      // Animated breathing Champion inside the glass pod
+      const heroPos = cam.project(pod.x, 0.3 + Math.sin(state.time * 4.2 + pod.id) * 0.055, pod.z);
+      const heroSz = heroPos.scale * 1.5;
       const heroSprite = pod.hero === "pirate" ? SPRITES.pirate[0] : SPRITES.knight[0];
       ctx.drawImage(heroSprite, heroPos.sx - heroSz * 0.5, heroPos.sy - heroSz * 0.88, heroSz, heroSz);
 
-      // Translucent orange glass display case around the Champion (matches screenshot bottom-right!)
+      // Translucent orange glass chamber
       const box = drawBox3D(
         pod.x,
-        0.24,
+        0.26,
         pod.z,
-        1.32,
-        1.62,
-        1.16,
-        flash ? "rgba(255,255,255,0.62)" : "rgba(255, 166, 77, 0.55)",
-        flash ? "rgba(255,240,210,0.62)" : "rgba(247, 118, 22, 0.48)",
-        flash ? "rgba(255,220,170,0.62)" : "rgba(214, 86, 12, 0.58)",
-        "#ffbe73"
+        1.36,
+        1.68,
+        1.2,
+        flash ? "rgba(255,255,255,0.65)" : "rgba(255, 178, 92, 0.52)",
+        flash ? "rgba(255,244,215,0.62)" : "rgba(247, 118, 22, 0.42)",
+        flash ? "rgba(255,220,170,0.62)" : "rgba(214, 86, 12, 0.54)",
+        "rgba(255, 210, 145, 0.9)"
       );
 
-      // Glossy reflection streak on the glass front
+      // Diagonal glass specular reflection streaks
       ctx.save();
-      ctx.strokeStyle = "rgba(255, 255, 255, 0.45)";
-      ctx.lineWidth = Math.max(2, box.centerFront.scale * 0.08);
+      ctx.strokeStyle = "rgba(255, 255, 255, 0.52)";
+      ctx.lineWidth = Math.max(2.2, box.centerFront.scale * 0.085);
+      ctx.lineCap = "round";
       ctx.beginPath();
-      ctx.moveTo(box.flt.sx + (box.frt.sx - box.flt.sx) * 0.18, box.flt.sy + 8);
-      ctx.lineTo(box.flb.sx + (box.frb.sx - box.flb.sx) * 0.18, box.flb.sy - 8);
+      ctx.moveTo(box.flt.sx + (box.frt.sx - box.flt.sx) * 0.16, box.flt.sy + 9);
+      ctx.lineTo(box.flb.sx + (box.frb.sx - box.flb.sx) * 0.16, box.flb.sy - 10);
       ctx.stroke();
 
-      // Cracks when damaged!
+      // Progressive spiderweb glass cracks
       const dmgRatio = 1 - pod.count / pod.maxCount;
-      if (dmgRatio > 0.15) {
-        ctx.strokeStyle = "rgba(255, 255, 255, 0.82)";
-        ctx.lineWidth = 1.8;
+      if (dmgRatio > 0.12) {
+        ctx.strokeStyle = "rgba(255, 255, 255, 0.88)";
+        ctx.lineWidth = 1.9;
         const c = box.centerFront;
-        const r = c.scale * 0.42 * dmgRatio;
+        const r = c.scale * 0.48 * dmgRatio;
         ctx.beginPath();
-        ctx.moveTo(c.sx - r, c.sy - r * 0.6);
+        ctx.moveTo(c.sx - r, c.sy - r * 0.65);
         ctx.lineTo(c.sx, c.sy);
-        ctx.lineTo(c.sx + r * 0.85, c.sy - r * 0.4);
+        ctx.lineTo(c.sx + r * 0.9, c.sy - r * 0.4);
         ctx.moveTo(c.sx, c.sy);
-        ctx.lineTo(c.sx - r * 0.4, c.sy + r * 0.9);
+        ctx.lineTo(c.sx - r * 0.4, c.sy + r * 0.92);
+        ctx.moveTo(c.sx, c.sy);
+        ctx.lineTo(c.sx + r * 0.65, c.sy + r * 0.58);
         ctx.stroke();
       }
 
-      // Big bold comic countdown number at pedestal front ("35", "99")
-      const numP = cam.project(pod.x, 0.18, pod.z - 0.68);
-      const fs = Math.max(16, Math.min(36, numP.scale * 0.58));
+      // Bold comic countdown number
+      const numP = cam.project(pod.x, 0.2, pod.z - 0.72);
+      const fs = Math.max(17, Math.min(38, numP.scale * 0.6));
       ctx.font = `900 ${fs}px ${getComputedStyle(document.documentElement).getPropertyValue("--font-display")}`;
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
@@ -2843,79 +3318,103 @@
 
     function drawPlayerCannon() {
       const c = state.cannon;
-      const recoilZ = -c.recoil * 0.22;
+      const recoilZ = -c.recoil * 0.24;
       const baseP = cam.project(c.x, 0, c.z + recoilZ);
       const s = baseP.scale;
 
       ctx.save();
-      // Champion Charge Ring right under the wheeled cannon
-      const ringRx = s * 0.85;
-      const ringRy = s * 0.34;
-      ctx.strokeStyle = "rgba(18, 28, 48, 0.45)";
-      ctx.lineWidth = Math.max(4, s * 0.08);
+      // Champion Charge Ring around the base
+      const ringRx = s * 0.9;
+      const ringRy = s * 0.36;
+      ctx.strokeStyle = "rgba(18, 28, 48, 0.42)";
+      ctx.lineWidth = Math.max(4.5, s * 0.085);
       ctx.beginPath();
       ctx.ellipse(baseP.sx, baseP.sy + s * 0.06, ringRx, ringRy, 0, 0, Math.PI * 2);
       ctx.stroke();
 
       if (c.champCharge > 0) {
         const endA = -Math.PI * 0.5 + (c.champCharge / 100) * Math.PI * 2;
-        ctx.strokeStyle = c.champCharge >= 100 ? "#ffe44d" : "#42c2ff";
-        ctx.lineWidth = Math.max(4, s * 0.085);
+        ctx.strokeStyle = c.champCharge >= 100 ? "#ffe44d" : (c.overdrive ? "#90f0ff" : "#42c2ff");
+        ctx.lineWidth = Math.max(4.5, s * 0.09);
         ctx.beginPath();
         ctx.ellipse(baseP.sx, baseP.sy + s * 0.06, ringRx, ringRy, 0, -Math.PI * 0.5, endA);
         ctx.stroke();
       }
 
+      // Golden glowing aura when Giant Champion is 100% READY!
+      if (c.champCharge >= 100) {
+        const pulse = 0.55 + Math.sin(state.time * 9) * 0.3;
+        const aura = ctx.createRadialGradient(baseP.sx, baseP.sy - s * 0.3, s * 0.1, baseP.sx, baseP.sy - s * 0.3, s * 1.15);
+        aura.addColorStop(0, `rgba(255, 228, 77, ${pulse * 0.45})`);
+        aura.addColorStop(1, "rgba(255, 228, 77, 0)");
+        ctx.fillStyle = aura;
+        ctx.beginPath();
+        ctx.arc(baseP.sx, baseP.sy - s * 0.3, s * 1.15, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
       // Ground shadow
-      ctx.fillStyle = "rgba(18, 14, 16, 0.35)";
+      ctx.fillStyle = "rgba(16, 12, 16, 0.36)";
       ctx.beginPath();
-      ctx.ellipse(baseP.sx, baseP.sy + s * 0.05, s * 0.62, s * 0.24, 0, 0, Math.PI * 2);
+      ctx.ellipse(baseP.sx, baseP.sy + s * 0.06, s * 0.68, s * 0.26, 0, 0, Math.PI * 2);
       ctx.fill();
 
-      // 4 black wheels with white hubs (just like the cute wheeled cannon in screenshot!)
+      // Apply subtle dynamic lean/tilt into horizontal strafing velocity!
+      ctx.translate(baseP.sx, baseP.sy);
+      ctx.rotate(c.tilt);
+      ctx.translate(-baseP.sx, -baseP.sy);
+
+      // 4 rotating rubber wheels with spoke hubs
       const wheelOffsets = [
-        [-0.44, -0.25], [0.44, -0.25],
-        [-0.44, 0.32], [0.44, 0.32],
+        [-0.46, -0.25], [0.46, -0.25],
+        [-0.46, 0.34], [0.46, 0.34],
       ];
       for (const [wx, wz] of wheelOffsets) {
-        const wp = cam.project(c.x + wx, 0.16, c.z + wz + recoilZ);
-        const wr = wp.scale * 0.2;
-        ctx.fillStyle = "#191c24";
+        const wp = cam.project(c.x + wx, 0.17, c.z + wz + recoilZ);
+        const wr = wp.scale * 0.21;
+        ctx.fillStyle = "#181c24";
         ctx.beginPath();
-        ctx.ellipse(wp.sx, wp.sy, wr * 0.85, wr, 0, 0, Math.PI * 2);
+        ctx.ellipse(wp.sx, wp.sy, wr * 0.88, wr, 0, 0, Math.PI * 2);
         ctx.fill();
+        // Metallic hub + rotating spoke
         ctx.fillStyle = "#e2e8f0";
         ctx.beginPath();
-        ctx.arc(wp.sx, wp.sy, wr * 0.36, 0, Math.PI * 2);
+        ctx.arc(wp.sx, wp.sy, wr * 0.38, 0, Math.PI * 2);
         ctx.fill();
+        ctx.strokeStyle = "#475569";
+        ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        ctx.moveTo(wp.sx + Math.cos(c.wheelAngle) * wr * 0.34, wp.sy + Math.sin(c.wheelAngle) * wr * 0.34);
+        ctx.lineTo(wp.sx - Math.cos(c.wheelAngle) * wr * 0.34, wp.sy - Math.sin(c.wheelAngle) * wr * 0.34);
+        ctx.stroke();
       }
 
-      // White + Red wheeled chassis
-      drawBox3D(c.x, 0.14, c.z + recoilZ, 0.78 + c.tier * 0.1, 0.22, 0.84, "#f4f6fa", "#d9dee8", "#aeb7c7", "#364154");
+      // White + Red suspension carriage
+      drawBox3D(c.x, 0.15, c.z + recoilZ, 0.84 + c.tier * 0.1, 0.23, 0.88, "#f8fafc", "#dce2ec", "#b0bac9", "#3c485c");
       if (c.tier >= 2) {
-        drawBox3D(c.x, 0.34, c.z - 0.05 + recoilZ, 0.72 + c.tier * 0.1, 0.14, 0.55, "#ff5964", "#d92b3a", "#9e1925", "#4a0a10");
+        drawBox3D(c.x, 0.36, c.z - 0.04 + recoilZ, 0.78 + c.tier * 0.1, 0.15, 0.56, "#ff616d", "#db2636", "#9c1623", "#4d0a10");
       }
 
-      // Glossy Blue Cannon Barrel(s) scaling visually with Tier 1..4!
+      // Glossy 3D Blue Cannon Barrel(s) with alternating recoil & specular highlight!
       const barrels = c.tier;
       const offs =
         barrels === 1 ? [0] :
         barrels === 2 ? [-0.24, 0.24] :
-        barrels === 3 ? [-0.34, 0, 0.34] :
-        [-0.42, -0.14, 0.14, 0.42];
+        barrels === 3 ? [-0.35, 0, 0.35] :
+        [-0.44, -0.15, 0.15, 0.44];
 
-      const barrelR = barrels === 1 ? 0.27 : barrels === 2 ? 0.23 : 0.185;
-      for (const bx of offs) {
-        const back = cam.project(c.x + bx, 0.52, c.z - 0.26 + recoilZ);
-        const front = cam.project(c.x + bx, 0.66, c.z + 0.68 + recoilZ);
+      const barrelR = barrels === 1 ? 0.28 : barrels === 2 ? 0.235 : 0.19;
+      offs.forEach((bx, bIdx) => {
+        const altKick = bIdx === c.barrelPhase ? -c.recoil * 0.12 : 0;
+        const back = cam.project(c.x + bx, 0.54, c.z - 0.26 + recoilZ + altKick);
+        const front = cam.project(c.x + bx, 0.69, c.z + 0.72 + recoilZ + altKick);
 
-        // Barrel cylinder body
-        const grad = ctx.createLinearGradient(back.sx - 20, back.sy - 20, back.sx + 20, back.sy + 20);
-        grad.addColorStop(0, "#7cd9ff");
-        grad.addColorStop(0.5, "#269aff");
-        grad.addColorStop(1, "#0b54b8");
+        const grad = ctx.createLinearGradient(back.sx - 22, back.sy - 22, back.sx + 22, back.sy + 22);
+        grad.addColorStop(0, c.overdrive ? "#c4f8ff" : "#96e3ff");
+        grad.addColorStop(0.45, "#269aff");
+        grad.addColorStop(1, "#0a4fb3");
 
-        ctx.strokeStyle = "#0b2c59";
+        ctx.strokeStyle = "#092652";
         ctx.lineWidth = front.scale * barrelR * 2.15;
         ctx.lineCap = "round";
         ctx.beginPath();
@@ -2924,43 +3423,50 @@
         ctx.stroke();
 
         ctx.strokeStyle = grad;
-        ctx.lineWidth = front.scale * barrelR * 1.82;
+        ctx.lineWidth = front.scale * barrelR * 1.84;
         ctx.beginPath();
         ctx.moveTo(back.sx, back.sy);
         ctx.lineTo(front.sx, front.sy);
         ctx.stroke();
 
-        // Barrel lip ring & dark bore
-        ctx.fillStyle = "#5ccbff";
-        ctx.strokeStyle = "#0b2c59";
+        // Top glossy barrel highlight line
+        ctx.strokeStyle = "rgba(255, 255, 255, 0.48)";
+        ctx.lineWidth = Math.max(2, front.scale * barrelR * 0.34);
+        ctx.beginPath();
+        ctx.moveTo(back.sx - front.scale * barrelR * 0.28, back.sy - front.scale * barrelR * 0.18);
+        ctx.lineTo(front.sx - front.scale * barrelR * 0.28, front.sy - front.scale * barrelR * 0.18);
+        ctx.stroke();
+
+        // Flared barrel collar & bore
+        ctx.fillStyle = "#66d2ff";
+        ctx.strokeStyle = "#092652";
         ctx.lineWidth = Math.max(2, front.scale * 0.04);
         ctx.beginPath();
-        ctx.ellipse(front.sx, front.sy, front.scale * barrelR * 1.12, front.scale * barrelR * 0.92, 0, 0, Math.PI * 2);
+        ctx.ellipse(front.sx, front.sy, front.scale * barrelR * 1.16, front.scale * barrelR * 0.94, 0, 0, Math.PI * 2);
         ctx.fill();
         ctx.stroke();
 
-        ctx.fillStyle = "#0a1e3d";
+        ctx.fillStyle = "#091b38";
         ctx.beginPath();
-        ctx.ellipse(front.sx, front.sy, front.scale * barrelR * 0.62, front.scale * barrelR * 0.5, 0, 0, Math.PI * 2);
+        ctx.ellipse(front.sx, front.sy, front.scale * barrelR * 0.64, front.scale * barrelR * 0.5, 0, 0, Math.PI * 2);
         ctx.fill();
 
-        // Muzzle flash
         if (c.muzzleFlash > 0.25) {
-          ctx.fillStyle = `rgba(140, 235, 255, ${c.muzzleFlash * 0.85})`;
+          ctx.fillStyle = `rgba(175, 244, 255, ${Math.min(1, c.muzzleFlash * 0.85)})`;
           ctx.beginPath();
-          ctx.arc(front.sx, front.sy - 2, front.scale * barrelR * (0.9 + c.muzzleFlash * 0.55), 0, Math.PI * 2);
+          ctx.arc(front.sx, front.sy - 2, front.scale * barrelR * (0.9 + c.muzzleFlash * 0.58), 0, Math.PI * 2);
           ctx.fill();
         }
-      }
+      });
 
       ctx.restore();
     }
 
     function drawMob(m) {
-      const hop = Math.abs(Math.sin(state.time * 13 + m.animOffset)) * 0.13;
+      const hop = m.y > 0 ? m.y : Math.abs(Math.sin(state.time * 13 + m.animOffset)) * 0.12;
       const p = cam.project(m.x, hop, m.z);
-      const sz = p.scale * 0.78 * m.scale;
-      const frame = Math.floor(state.time * 11 + m.animOffset) & 1;
+      const sz = p.scale * 0.82 * m.scale;
+      const frame = Math.floor(state.time * 14 + m.animOffset) & 3;
 
       let sprite;
       if (m.team === "blue") {
@@ -2972,13 +3478,21 @@
         sprite = m.kind === "red_brute" ? SPRITES.redBrute[frame] : SPRITES.red[frame];
       }
 
+      // Soft aura under Champions & Veterans
+      if (m.kind === "pirate" || m.kind === "knight" || m.kind === "giant_blue") {
+        const gp = cam.project(m.x, 0.02, m.z);
+        ctx.fillStyle = m.kind === "pirate" ? "rgba(255, 212, 59, 0.28)" : "rgba(70, 210, 255, 0.28)";
+        ctx.beginPath();
+        ctx.ellipse(gp.sx, gp.sy, gp.scale * m.radius * 1.4, gp.scale * m.radius * 0.6, 0, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
       ctx.drawImage(sprite, p.sx - sz * 0.5, p.sy - sz * 0.86, sz, sz);
 
-      // Tiny health bar for Champions and Red Brutes
       if (m.kind !== "normal" && m.hp < m.maxHp) {
         const bw = sz * 0.62;
-        const bh = Math.max(3, sz * 0.08);
-        ctx.fillStyle = "rgba(0,0,0,0.65)";
+        const bh = Math.max(3.5, sz * 0.08);
+        ctx.fillStyle = "rgba(0,0,0,0.68)";
         ctx.fillRect(p.sx - bw * 0.5, p.sy - sz * 0.96, bw, bh);
         ctx.fillStyle = m.team === "blue" ? "#46c0ff" : "#ff3b47";
         ctx.fillRect(p.sx - bw * 0.5 + 1, p.sy - sz * 0.96 + 1, (bw - 2) * Math.max(0, m.hp / m.maxHp), bh - 2);
@@ -2986,34 +3500,50 @@
     }
 
     function drawBoltsAndParticles() {
-      // Fast blue cannon pulses
+      // Glowing cannon energy bolts with short speed trails
       for (const b of state.bolts) {
-        const p = cam.project(b.x, 0.55, b.z);
-        const r = Math.max(2.5, p.scale * 0.14);
-        ctx.fillStyle = "#b8f0ff";
+        const p = cam.project(b.x, 0.56, b.z);
+        const tail = cam.project(b.x, 0.56, b.z - 0.65);
+        ctx.strokeStyle = b.overdrive ? "rgba(255, 232, 102, 0.85)" : "rgba(155, 240, 255, 0.78)";
+        ctx.lineWidth = Math.max(2.5, p.scale * (b.overdrive ? 0.16 : 0.13));
+        ctx.lineCap = "round";
         ctx.beginPath();
-        ctx.arc(p.sx, p.sy, r, 0, Math.PI * 2);
-        ctx.fill();
+        ctx.moveTo(tail.sx, tail.sy);
+        ctx.lineTo(p.sx, p.sy);
+        ctx.stroke();
       }
 
-      // Dust clouds & sparks
+      // Volumetric dust clouds, glass shards & sparks
       for (const pt of state.particles) {
         const p = cam.project(pt.x, pt.y, pt.z);
         const alpha = Math.max(0, pt.life / pt.maxLife);
-        ctx.globalAlpha = pt.kind === "puff" ? alpha * 0.78 : alpha;
+        ctx.save();
+        ctx.globalAlpha = pt.kind === "puff" ? alpha * 0.84 : alpha;
         ctx.fillStyle = pt.color;
-        ctx.beginPath();
-        ctx.arc(p.sx, p.sy, Math.max(1.5, p.scale * pt.r), 0, Math.PI * 2);
-        ctx.fill();
+        if (pt.kind === "glass") {
+          const r = Math.max(2.5, p.scale * pt.r * 1.4);
+          ctx.translate(p.sx, p.sy);
+          ctx.rotate(pt.rot || 0);
+          ctx.beginPath();
+          ctx.moveTo(0, -r);
+          ctx.lineTo(r * 0.85, r * 0.7);
+          ctx.lineTo(-r * 0.7, r * 0.5);
+          ctx.closePath();
+          ctx.fill();
+        } else {
+          ctx.beginPath();
+          ctx.arc(p.sx, p.sy, Math.max(1.6, p.scale * pt.r), 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.restore();
       }
-      ctx.globalAlpha = 1;
 
-      // Floating comic popups ("+1", "TIER 2!", "PIRATE FREED!")
+      // Floating comic popups
       const dispFont = getComputedStyle(document.documentElement).getPropertyValue("--font-display");
       for (const pop of state.popups) {
         const p = cam.project(pop.x, pop.y, pop.z);
         const alpha = Math.min(1, (pop.life / pop.maxLife) * 1.4);
-        const fs = Math.max(15, Math.min(34, p.scale * 0.42 * pop.size));
+        const fs = Math.max(15, Math.min(35, p.scale * 0.44 * pop.size));
         ctx.save();
         ctx.globalAlpha = alpha;
         ctx.font = `900 ${fs}px ${dispFont}`;
@@ -3031,28 +3561,17 @@
 
     function render() {
       ctx.clearRect(0, 0, cam.w, cam.h);
-
       drawDesertAndHighway();
 
-      // Collect all 3D highway objects for clean back-to-front painter's sort
       const renderList = [];
-      for (let i = 0; i < state.mobs.length; i++) {
-        renderList.push({ type: "mob", z: state.mobs[i].z, obj: state.mobs[i] });
-      }
-      for (let i = 0; i < state.crates.length; i++) {
-        renderList.push({ type: "crate", z: state.crates[i].z, obj: state.crates[i] });
-      }
-      for (let i = 0; i < state.gates.length; i++) {
-        renderList.push({ type: "gate", z: state.gates[i].z, obj: state.gates[i] });
-      }
+      for (let i = 0; i < state.mobs.length; i++) renderList.push({ type: "mob", z: state.mobs[i].z, obj: state.mobs[i] });
+      for (let i = 0; i < state.crates.length; i++) renderList.push({ type: "crate", z: state.crates[i].z, obj: state.crates[i] });
+      for (let i = 0; i < state.gates.length; i++) renderList.push({ type: "gate", z: state.gates[i].z, obj: state.gates[i] });
       for (let i = 0; i < state.pods.length; i++) {
-        if (!state.pods[i].broken) {
-          renderList.push({ type: "pod", z: state.pods[i].z, obj: state.pods[i] });
-        }
+        if (!state.pods[i].broken) renderList.push({ type: "pod", z: state.pods[i].z, obj: state.pods[i] });
       }
       renderList.push({ type: "cannon", z: state.cannon.z, obj: state.cannon });
 
-      // Sort farthest Z first -> nearest Z last
       renderList.sort((a, b) => b.z - a.z);
 
       for (let i = 0; i < renderList.length; i++) {
@@ -3066,7 +3585,6 @@
 
       drawBoltsAndParticles();
 
-      // Subtle red edge vignette when base is taking damage
       if (state.defenseFlash > 0) {
         ctx.fillStyle = `rgba(255, 36, 52, ${state.defenseFlash * 0.25})`;
         ctx.fillRect(0, 0, cam.w, cam.h);
@@ -3074,27 +3592,51 @@
     }
 
     // =========================================================================
-    // INPUT HANDLING (POINTER DRAG + MOUSE + TOUCH + KEYBOARD)
+    // RESPONSIVE MULTI-INPUT CONTROLS (MOUSE, TOUCH DRAG, KEYBOARD, LANE SNAP)
     // =========================================================================
     function getCanvasX(e) {
       const rect = canvas.getBoundingClientRect();
       return e.clientX - rect.left;
     }
 
+    canvas.addEventListener("contextmenu", (e) => {
+      e.preventDefault();
+      if (state.mode === "playing") launchGiantChampion();
+    });
+
     canvas.addEventListener("pointerdown", (e) => {
+      if (e.button === 2) return;
       sfx.unlock();
       if (state.mode !== "playing") return;
       state.pointerDown = true;
+      state.dragActive = true;
       state.hasMoved = true;
-      state.cannon.targetX = cam.screenXToRailX(getCanvasX(e));
+      state.pointerDownTime = performance.now();
+
+      const railX = cam.screenXToRailX(getCanvasX(e));
+      if (e.pointerType === "touch") {
+        // Touch uses relative drag if near cannon or smooth snap if tapping a lane
+        state.dragAnchorRailX = railX;
+        state.dragCannonStartX = state.cannon.targetX;
+        if (Math.abs(railX - state.cannon.targetX) > 1.25) {
+          state.cannon.targetX = railX;
+          state.dragCannonStartX = railX;
+        }
+      } else {
+        state.cannon.targetX = railX;
+      }
       canvas.setPointerCapture(e.pointerId);
     });
 
     canvas.addEventListener("pointermove", (e) => {
       if (state.mode !== "playing") return;
-      if (state.pointerDown || (state.autoFire && e.pointerType === "mouse")) {
-        state.cannon.targetX = cam.screenXToRailX(getCanvasX(e));
-        if (state.pointerDown) state.hasMoved = true;
+      const railX = cam.screenXToRailX(getCanvasX(e));
+      if (state.dragActive && e.pointerType === "touch") {
+        const delta = railX - state.dragAnchorRailX;
+        state.cannon.targetX = Math.max(-2.82, Math.min(2.82, state.dragCannonStartX + delta * 1.15));
+      } else if (state.pointerDown || (state.autoFire && e.pointerType === "mouse")) {
+        state.cannon.targetX = railX;
+        state.hasMoved = true;
       }
     });
 
@@ -3103,6 +3645,7 @@
         launchGiantChampion();
       }
       state.pointerDown = false;
+      state.dragActive = false;
     };
     canvas.addEventListener("pointerup", releasePointer);
     canvas.addEventListener("pointercancel", releasePointer);
@@ -3110,6 +3653,13 @@
     window.addEventListener("keydown", (e) => {
       if (e.code === "ArrowLeft" || e.code === "KeyA") state.keys.left = true;
       if (e.code === "ArrowRight" || e.code === "KeyD") state.keys.right = true;
+      if (e.code === "ArrowUp" || e.code === "KeyW") state.keys.up = true;
+      if (e.code === "ShiftLeft" || e.code === "ShiftRight") state.keys.shift = true;
+      if (state.mode === "playing") {
+        if (e.code === "Digit1") { state.cannon.targetX = -2.05; state.hasMoved = true; }
+        if (e.code === "Digit2") { state.cannon.targetX = 0.0; state.hasMoved = true; }
+        if (e.code === "Digit3") { state.cannon.targetX = 2.2; state.hasMoved = true; }
+      }
       if (e.code === "Space") {
         e.preventDefault();
         sfx.unlock();
@@ -3121,13 +3671,22 @@
     window.addEventListener("keyup", (e) => {
       if (e.code === "ArrowLeft" || e.code === "KeyA") state.keys.left = false;
       if (e.code === "ArrowRight" || e.code === "KeyD") state.keys.right = false;
+      if (e.code === "ArrowUp" || e.code === "KeyW") state.keys.up = false;
+      if (e.code === "ShiftLeft" || e.code === "ShiftRight") state.keys.shift = false;
+    });
+
+    // Quick lane snap buttons
+    document.querySelectorAll(".lane-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        sfx.unlock();
+        if (state.mode !== "playing") return;
+        state.cannon.targetX = parseFloat(btn.dataset.lane);
+        state.hasMoved = true;
+      });
     });
 
     // HUD buttons
-    ui.champBtn.addEventListener("click", () => {
-      sfx.unlock();
-      launchGiantChampion();
-    });
+    ui.champBtn.addEventListener("click", () => { sfx.unlock(); launchGiantChampion(); });
 
     ui.autoBtn.addEventListener("click", () => {
       state.autoFire = !state.autoFire;
@@ -3148,7 +3707,6 @@
       initStage(state.stageIdx, "playing");
     });
 
-    // Upgrade buttons
     function buyUpgrade(key, baseCost) {
       const cost = upgradeCost(baseCost, save[key]);
       if (save.coins < cost) return;
